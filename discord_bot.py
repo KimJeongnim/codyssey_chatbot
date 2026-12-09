@@ -25,7 +25,15 @@ DISCORD_MESSAGE_LIMIT = 2000
 
 def split_discord_message(text: str, limit: int = DISCORD_MESSAGE_LIMIT) -> list[str]:
     """Split on paragraph/word boundaries while respecting Discord's limit."""
-    return split_text_at_sentence_boundaries(text, max_chars=limit)
+    parts = split_text_at_sentence_boundaries(text, max_chars=limit)
+    safe_parts: list[str] = []
+    for part in parts:
+        while len(part) > limit:
+            safe_parts.append(part[:limit])
+            part = part[limit:]
+        if part:
+            safe_parts.append(part)
+    return safe_parts
 
 
 def _build_query_context(message) -> dict[str, str]:

@@ -53,6 +53,7 @@ class QueryAnswer:
     grouped: dict[str, list[str]] = field(default_factory=dict)
     resolved_track: str | None = None
     not_found: bool = False
+    fallback_used: bool = False
 
 
 AnswerResult = QueryAnswer
@@ -109,9 +110,37 @@ def load_cleaned_qa_records(qa_file: Path = CLEANED_QA_FILE) -> list[dict[str, A
 def _extract_required_core_terms(query: str) -> list[str]:
     """Extract specific non-generic terms (such as '노쇼') that should appear when present."""
     tokens = extract_keywords(query)
+    particles = (
+        "에서",
+        "으로",
+        "까지",
+        "부터",
+        "이랑",
+        "은",
+        "는",
+        "이",
+        "가",
+        "을",
+        "를",
+        "에",
+        "와",
+        "과",
+        "로",
+        "도",
+        "만",
+    )
+
+    def is_generic(token: str) -> bool:
+        if token in CORE_FILTER_STOPWORDS:
+            return True
+        return any(
+            token.startswith(stopword) and token[len(stopword) :] in particles
+            for stopword in CORE_FILTER_STOPWORDS
+        )
+
     core: list[str] = []
     for tok in tokens:
-        if tok in CORE_FILTER_STOPWORDS:
+        if is_generic(tok):
             continue
         if len(tok) >= 2 and tok not in core:
             core.append(tok)
@@ -861,7 +890,9 @@ def group_key_sentences(
         if not normalized:
             return True
         candidates = set(seen_normalized.get(topic, set()))
-        if _matches_any(query.lower(), [r"멘토링|멘토|퍼실리테이터"]):
+        if _matches_any(query.lower(), [r"멘토링|멘토|퍼실리테이터"]) or any(
+            term in query.lower() for term in QUERY_TERMS["wifi"]
+        ):
             candidates.update(
                 existing for values in seen_normalized.values() for existing in values
             )
@@ -933,25 +964,50 @@ def group_key_sentences(
                     9999,
                     str(peer_review_cfg["allinone_notice"]).strip(),
                 )
-        elif is_scholarship_q:
-            if scholarship_cfg.get("common_attendance_notice"):
-                add_entry(
-                    "장학금 · 공통 출석 기준",
-                    10000,
-                    str(scholarship_cfg["common_attendance_notice"]).strip(),
-                )
-            if requested_peer_course in (None, "native") and peer_review_cfg.get("native_notice"):
-                add_entry(
-                    "AI 네이티브 · 동료평가 기준",
-                    9999,
-                    str(peer_review_cfg["native_notice"]).strip(),
-                )
-            if requested_peer_course in (None, "allinone") and peer_review_cfg.get("allinone_notice"):
-                add_entry(
-                    "AI 올인원 · 동료평가 기준",
-                    9999,
-                    str(peer_review_cfg["allinone_notice"]).strip(),
-                )
+
+    # A specific scholarship hit should not hide the shared attendance rule
+    # or the applicable course's peer-review threshold. These are configured
+    # summary facts, so include them even when the search found detailed rows.
+    if is_scholarship_q and not is_peer_review_q:
+        if scholarship_cfg.get("common_attendance_notice"):
+            add_entry(
+                "장학금 · 공통 출석 기준",
+                10000,
+                str(scholarship_cfg["common_attendance_notice"]).strip(),
+            )
+        if requested_peer_course in (None, "native") and peer_review_cfg.get("native_notice"):
+            add_entry(
+                "AI 네이티브 · 동료평가 기준",
+                9999,
+                str(peer_review_cfg["native_notice"]).strip(),
+            )
+        if requested_peer_course in (None, "allinone") and peer_review_cfg.get("allinone_notice"):
+            add_entry(
+                "AI 올인원 · 동료평가 기준",
+                9999,
+                str(peer_review_cfg["allinone_notice"]).strip(),
+            )
+
+    if is_peer_review_q:
+        if requested_peer_course in (None, "native") and peer_review_cfg.get("native_notice"):
+            add_entry(
+                "AI 네이티브 · 동료평가 기준",
+                9999,
+                str(peer_review_cfg["native_notice"]).strip(),
+            )
+        if requested_peer_course in (None, "allinone") and peer_review_cfg.get("allinone_notice"):
+            add_entry(
+                "AI 올인원 · 동료평가 기준",
+                9999,
+                str(peer_review_cfg["allinone_notice"]).strip(),
+            )
+
+    if is_parking_q and parking_cfg.get("enabled", True) and parking_cfg.get("current_notice"):
+        add_entry(
+            "교육장 이용 · 주차 안내",
+            9999,
+            re.sub(r"\*\*|##|~~", "", str(parking_cfg["current_notice"])).strip(),
+        )
 
     if is_peer_review_q:
         direct_context_terms = set(FILTER_RULES.get("peer_review", {}).get("context_terms", [])) or {
@@ -1101,7 +1157,10 @@ def group_key_sentences(
                     else:
                         topic = "동료평가 · 일반 원칙"
                 else:
-                    topic = classify_topic(piece, query=query, rules=rules)
+                    if rec.get("is_cleaned_qa") and " · " in source_name:
+                        topic = source_name.split(" · ", 1)[1].strip()
+                    else:
+                        topic = classify_topic(piece, query=query, rules=rules)
                     course = (
                         _record_track(rec)
                         if _record_track(rec) in ("native", "allinone")
@@ -1166,6 +1225,7 @@ def answer_query(
             else load_knowledge_chunks(data_dir, refresh_token, tier="primary")
         )
     resolved_track = resolve_track(query, context=context)
+    fallback_used = False
 
     base_keywords = extract_keywords(query)
     search_terms = expand_keywords_with_synonyms(base_keywords)
@@ -1188,6 +1248,7 @@ def answer_query(
                 top_k=top_k,
                 context=context,
             )
+            fallback_used = bool(results)
 
     grouped = group_key_sentences(
         query,
@@ -1198,10 +1259,55 @@ def answer_query(
         context=context,
     )
 
+    # A cleaned-QA row can score on a generic word (for example, "비밀번호")
+    # and then have every line removed by the topic filters. In that case the
+    # knowledge-base fallback is still needed; a non-empty raw result list does
+    # not mean we found a usable answer.
+    if not grouped and records is None and allow_fallback and data_dir.exists():
+        fallback_records = load_knowledge_chunks(data_dir, refresh_token, tier="fallback")
+        if fallback_records:
+            fallback_results = search_chunks(
+                query,
+                fallback_records,
+                prioritize_latest=prioritize_latest,
+                top_k=top_k,
+                context=context,
+            )
+            fallback_grouped = group_key_sentences(
+                query,
+                fallback_results,
+                base_keywords=base_keywords,
+                search_terms=search_terms,
+                rules=active_rules,
+                context=context,
+            )
+            if fallback_grouped:
+                results = fallback_results
+                grouped = fallback_grouped
+                fallback_used = True
+
+    if (
+        _is_completion_issuance_query(query)
+        and active_rules.get("completion", {}).get("enabled", True)
+    ):
+        issuance_notice = active_rules.get("completion", {}).get("issuance_notice")
+        if issuance_notice:
+            notice = re.sub(r"\*\*|##|~~", "", str(issuance_notice)).strip()
+            notice_topic = next(
+                (topic for topic in grouped if "수료" in topic),
+                "수료 요건 · 출석/과제 기준",
+            )
+            entries = grouped.setdefault(notice_topic, [])
+            if notice not in entries:
+                entries.insert(0, notice)
+
+    grouped = enforce_summary_limits(grouped, active_rules.get("summary_policy"))
+
     return QueryAnswer(
         query=query,
         results=results,
         grouped=grouped,
         resolved_track=resolved_track,
         not_found=not bool(grouped),
+        fallback_used=fallback_used,
     )
