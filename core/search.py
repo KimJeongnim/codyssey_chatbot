@@ -11,6 +11,40 @@ from .rules import *
 
 CLEANED_QA_FILE = Path(__file__).resolve().parent.parent / "data" / "qa" / "qa_cleaned.json"
 
+CORE_FILTER_STOPWORDS = {
+    "기준",
+    "규정",
+    "요건",
+    "조건",
+    "안내",
+    "방법",
+    "절차",
+    "일정",
+    "기간",
+    "뭐야",
+    "무엇",
+    "어떻게",
+    "언제",
+    "어디",
+    "알려줘",
+    "알려주세요",
+    "궁금해",
+    "궁금합니다",
+    "대한",
+    "관련",
+    "질문",
+    "문의",
+    "확인",
+    "처리",
+    "제한",
+    "불이익",
+    "네이티브",
+    "올인원",
+    "native",
+    "allinone",
+    "all-in-one",
+}
+
 
 @dataclass
 class QueryAnswer:
@@ -52,22 +86,36 @@ def load_cleaned_qa_records(qa_file: Path = CLEANED_QA_FILE) -> list[dict[str, A
         answer = str(item.get("answer") or "").strip()
         keywords = item.get("keywords") or []
         if isinstance(keywords, list):
-            kw_text = " ".join(str(k).strip() for k in keywords if str(k).strip())
+            kw_list = [str(k).strip().lower() for k in keywords if str(k).strip()]
         else:
-            kw_text = str(keywords).strip()
+            kw_list = [str(keywords).strip().lower()] if str(keywords).strip() else []
 
-        content_lines = [part for part in (question, answer, kw_text) if part]
+        content_lines = [part for part in (question, answer) if part]
         records.append(
             {
                 "id": item.get("id", f"qa_cleaned_{idx}"),
                 "source": f"qa_cleaned.json · {topic}",
                 "content": "\n".join(content_lines),
+                "keywords": kw_list,
                 "track": track_norm,
                 "doc_date": str(item.get("updated_at") or ""),
-                "recency_bonus": 15,
+                "recency_bonus": 40,
+                "is_cleaned_qa": True,
             }
         )
     return records
+
+
+def _extract_required_core_terms(query: str) -> list[str]:
+    """Extract specific non-generic terms (such as '노쇼') that should appear when present."""
+    tokens = extract_keywords(query)
+    core: list[str] = []
+    for tok in tokens:
+        if tok in CORE_FILTER_STOPWORDS:
+            continue
+        if len(tok) >= 2 and tok not in core:
+            core.append(tok)
+    return core
 
 
 def resolve_track(query: str, context: dict[str, str] | None = None) -> str | None:
@@ -146,6 +194,11 @@ def expand_keywords_with_synonyms(keywords: list[str]) -> list[str]:
     return list(expanded)
 
 
+def _record_searchable_text(rec: dict[str, Any]) -> str:
+    kw_part = " ".join(str(k) for k in (rec.get("keywords") or []))
+    return f"{rec.get('source', '')} {rec.get('content', '')} {kw_part}".lower()
+
+
 def search_chunks(
     query: str,
     records: list[dict],
@@ -154,6 +207,7 @@ def search_chunks(
     context: dict[str, str] | None = None,
 ) -> list[tuple[int, dict, list[str]]]:
     base_keywords = extract_keywords(query)
+    core_terms = _extract_required_core_terms(query)
     search_terms = expand_keywords_with_synonyms(base_keywords)
     resolved_track = resolve_track(query, context=context)
     comparison_q = _is_comparison_query(query)
@@ -167,9 +221,18 @@ def search_chunks(
     is_wifi_q = any(k in query.lower() for k in QUERY_TERMS["wifi"])
     scored: list[tuple[int, dict, list[str]]] = []
 
+    has_direct_core_match = any(
+        any(term in _record_searchable_text(rec) for term in core_terms)
+        for rec in records
+    ) if core_terms else False
+
     for rec in records:
-        haystack = f"{rec.get('source', '')} {rec.get('content', '')}".lower()
+        haystack = _record_searchable_text(rec)
         rec_track = _record_track(rec)
+
+        if has_direct_core_match and core_terms:
+            if not any(term in haystack for term in core_terms):
+                continue
 
         if requested_peer_course:
             source_course = _peer_review_course(rec.get("source", ""))
@@ -195,6 +258,7 @@ def search_chunks(
         base_score = sum(haystack.count(kw) for kw in matched_base) * 8
         rel_score = sum(haystack.count(t) for t in matched_rel) * 4
         latest_bonus = rec.get("recency_bonus", 0) if prioritize_latest else 0
+        cleaned_bonus = 30 if rec.get("is_cleaned_qa") else 0
         track_bonus = 0
         if resolved_track in ("native", "allinone"):
             if rec_track == resolved_track:
@@ -202,7 +266,14 @@ def search_chunks(
             elif rec_track == "common":
                 track_bonus = 8
 
-        total_score = base_score + rel_score + (len(matched_base) * 10) + latest_bonus + track_bonus
+        total_score = (
+            base_score
+            + rel_score
+            + (len(matched_base) * 10)
+            + latest_bonus
+            + cleaned_bonus
+            + track_bonus
+        )
 
         if is_completion_q and _matches_any(haystack, FILTER_RULES["overseas_training_noise_patterns"]):
             total_score -= 45
@@ -231,7 +302,13 @@ def search_chunks(
             item[1].get("content", "")
         )
 
-    if requested_peer_course is None and resolved_track is None and top_k >= 2 and selected:
+    if (
+        not has_direct_core_match
+        and requested_peer_course is None
+        and resolved_track is None
+        and top_k >= 2
+        and selected
+    ):
         for course in ("native", "allinone"):
             selected_courses = {result_course(item) for item in selected}
             if course in selected_courses:
@@ -675,6 +752,8 @@ def line_priority(
     line: str, terms: list[str], rec: dict, is_struck: bool, query: str = ""
 ) -> int:
     score = rec.get("recency_bonus", 0)
+    if rec.get("is_cleaned_qa"):
+        score += 35
     query_tokens = extract_keywords(query)
     normalized_line = re.sub(
         r"\s+", " ", re.sub(r"[^가-힣a-zA-Z0-9\s]", " ", line.lower())
@@ -742,6 +821,12 @@ def group_key_sentences(
     seen_normalized: dict[str, set[str]] = {}
 
     q = query.strip().lower()
+    core_terms = _extract_required_core_terms(query)
+    has_direct_core_match = any(
+        any(term in _record_searchable_text(rec) for term in core_terms)
+        for _, rec, _ in results
+    ) if core_terms else False
+
     resolved_track = resolve_track(query, context=context)
     comparison_q = _is_comparison_query(query)
     is_parking_q = _is_parking_query(query)
@@ -803,69 +888,70 @@ def group_key_sentences(
         topic_seen.add(normalized)
         grouped.setdefault(topic, []).append((priority, text))
 
-    if is_parking_q and parking_cfg.get("enabled", True) and parking_cfg.get("current_notice"):
-        add_entry(
-            "교육장 이용 · 주차 안내",
-            9999,
-            re.sub(r"\*\*|##|~~", "", str(parking_cfg["current_notice"])).strip(),
-        )
-    if is_wifi_q and wifi_cfg.get("enabled", True) and wifi_cfg.get("current_notice"):
-        add_entry(
-            "교육장 이용 · 와이파이 안내",
-            9998,
-            re.sub(r"\*\*|##|~~", "", str(wifi_cfg["current_notice"])).strip(),
-        )
-    if is_access_q and access_cfg.get("enabled", True) and access_cfg.get("current_notice"):
-        add_entry(
-            "교육장 이용 · 출입/이전 안내",
-            9997,
-            re.sub(r"\*\*|##|~~", "", str(access_cfg["current_notice"])).strip(),
-        )
-    if is_completion_q and completion_cfg.get("enabled", True):
-        if _is_completion_issuance_query(query) and completion_cfg.get("issuance_notice"):
+    if not has_direct_core_match:
+        if is_parking_q and parking_cfg.get("enabled", True) and parking_cfg.get("current_notice"):
             add_entry(
-                "수료 요건 · 출석/과제 기준",
-                9996,
-                re.sub(r"\*\*|##|~~", "", str(completion_cfg["issuance_notice"])).strip(),
-            )
-        elif completion_cfg.get("current_notice"):
-            add_entry(
-                "수료 요건 · 출석/과제 기준",
-                9996,
-                re.sub(r"\*\*|##|~~", "", str(completion_cfg["current_notice"])).strip(),
-            )
-    if is_peer_review_q:
-        if requested_peer_course in (None, "native") and peer_review_cfg.get("native_notice"):
-            add_entry(
-                "AI 네이티브 · 동료평가 기준",
+                "교육장 이용 · 주차 안내",
                 9999,
-                str(peer_review_cfg["native_notice"]).strip(),
+                re.sub(r"\*\*|##|~~", "", str(parking_cfg["current_notice"])).strip(),
             )
-        if requested_peer_course in (None, "allinone") and peer_review_cfg.get("allinone_notice"):
+        if is_wifi_q and wifi_cfg.get("enabled", True) and wifi_cfg.get("current_notice"):
             add_entry(
-                "AI 올인원 · 동료평가 기준",
-                9999,
-                str(peer_review_cfg["allinone_notice"]).strip(),
+                "교육장 이용 · 와이파이 안내",
+                9998,
+                re.sub(r"\*\*|##|~~", "", str(wifi_cfg["current_notice"])).strip(),
             )
-    elif is_scholarship_q:
-        if scholarship_cfg.get("common_attendance_notice"):
+        if is_access_q and access_cfg.get("enabled", True) and access_cfg.get("current_notice"):
             add_entry(
-                "장학금 · 공통 출석 기준",
-                10000,
-                str(scholarship_cfg["common_attendance_notice"]).strip(),
+                "교육장 이용 · 출입/이전 안내",
+                9997,
+                re.sub(r"\*\*|##|~~", "", str(access_cfg["current_notice"])).strip(),
             )
-        if requested_peer_course in (None, "native") and peer_review_cfg.get("native_notice"):
-            add_entry(
-                "AI 네이티브 · 동료평가 기준",
-                9999,
-                str(peer_review_cfg["native_notice"]).strip(),
-            )
-        if requested_peer_course in (None, "allinone") and peer_review_cfg.get("allinone_notice"):
-            add_entry(
-                "AI 올인원 · 동료평가 기준",
-                9999,
-                str(peer_review_cfg["allinone_notice"]).strip(),
-            )
+        if is_completion_q and completion_cfg.get("enabled", True):
+            if _is_completion_issuance_query(query) and completion_cfg.get("issuance_notice"):
+                add_entry(
+                    "수료 요건 · 출석/과제 기준",
+                    9996,
+                    re.sub(r"\*\*|##|~~", "", str(completion_cfg["issuance_notice"])).strip(),
+                )
+            elif completion_cfg.get("current_notice"):
+                add_entry(
+                    "수료 요건 · 출석/과제 기준",
+                    9996,
+                    re.sub(r"\*\*|##|~~", "", str(completion_cfg["current_notice"])).strip(),
+                )
+        if is_peer_review_q:
+            if requested_peer_course in (None, "native") and peer_review_cfg.get("native_notice"):
+                add_entry(
+                    "AI 네이티브 · 동료평가 기준",
+                    9999,
+                    str(peer_review_cfg["native_notice"]).strip(),
+                )
+            if requested_peer_course in (None, "allinone") and peer_review_cfg.get("allinone_notice"):
+                add_entry(
+                    "AI 올인원 · 동료평가 기준",
+                    9999,
+                    str(peer_review_cfg["allinone_notice"]).strip(),
+                )
+        elif is_scholarship_q:
+            if scholarship_cfg.get("common_attendance_notice"):
+                add_entry(
+                    "장학금 · 공통 출석 기준",
+                    10000,
+                    str(scholarship_cfg["common_attendance_notice"]).strip(),
+                )
+            if requested_peer_course in (None, "native") and peer_review_cfg.get("native_notice"):
+                add_entry(
+                    "AI 네이티브 · 동료평가 기준",
+                    9999,
+                    str(peer_review_cfg["native_notice"]).strip(),
+                )
+            if requested_peer_course in (None, "allinone") and peer_review_cfg.get("allinone_notice"):
+                add_entry(
+                    "AI 올인원 · 동료평가 기준",
+                    9999,
+                    str(peer_review_cfg["allinone_notice"]).strip(),
+                )
 
     if is_peer_review_q:
         direct_context_terms = set(FILTER_RULES.get("peer_review", {}).get("context_terms", [])) or {
@@ -923,6 +1009,7 @@ def group_key_sentences(
 
     for _, rec, _ in sorted_results:
         source_name = rec.get("source", "")
+        rec_haystack = _record_searchable_text(rec)
         raw_lines = [ln.strip() for ln in rec.get("content", "").split("\n") if ln.strip()]
         for raw_ln in raw_lines:
             if re.match(r"^\s*#{1,6}\s+", raw_ln):
@@ -939,6 +1026,12 @@ def group_key_sentences(
                     continue
 
                 piece_lower = piece.lower()
+                if has_direct_core_match and core_terms:
+                    if not any(term in piece_lower for term in core_terms) and not any(
+                        term in rec_haystack for term in core_terms
+                    ):
+                        continue
+
                 source_courses = _peer_review_courses(source_name)
                 piece_courses = _peer_review_courses(piece)
                 mentioned_courses = source_courses | piece_courses
