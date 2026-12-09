@@ -1,0 +1,2676 @@
+{
+  "guild": {
+    "id": "1483360220108292157",
+    "name": "대전 코디세이",
+    "iconUrl": "https://cdn.discordapp.com/icons/1483360220108292157/007e9d26c3c6bb8fd5364e6a5b343ae8.png?size=512"
+  },
+  "channel": {
+    "id": "1547845518481432606",
+    "type": "GuildTextChat",
+    "categoryId": "1547585203692773449",
+    "category": "2026년 코디세이 AI 네이티브 Final-Project",
+    "name": "공지사항",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-12-04T15:46:15.0629434+09:00",
+  "messages": [
+    {
+      "id": "1547845955502743665",
+      "type": "Default",
+      "timestamp": "2026-09-11T14:47:13.379+09:00",
+      "timestampEdited": "2026-09-11T15:44:51.413+09:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "# \uD83D\uDCE2 [공지] Final-Project 관련 전용 공지 채널입니다.\n\n해당 채널에서는 Final-Project 일정, 예시 주제, 평가 등 관련 사항이 게시될 예정입니다. (Native 공지사항과는 별도 운영)",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        }
+      ]
+    },
+    {
+      "id": "1547847322908758086",
+      "type": "Default",
+      "timestamp": "2026-09-11T14:52:39.394+09:00",
+      "timestampEdited": "2026-09-11T15:01:50.135+09:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "차례대로 \n\n1️⃣ Final-Project 설명회 자료\n2️⃣ Final-Project 주제 예시\n3️⃣ Final-Project 신청 절차\n4️⃣ (양식)Final-Project 상세기획서\n\n입니다!",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1514569442678411319",
+              "name": "haebmeoni",
+              "discriminator": "0000",
+              "nickname": "루키마리너1기_이동희",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1514569442678411319/5445ffd7ffb201a98393cbdf684ea4b1.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "1️⃣",
+          "code": "one",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/31-20e3.svg"
+        },
+        {
+          "id": "",
+          "name": "2️⃣",
+          "code": "two",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/32-20e3.svg"
+        },
+        {
+          "id": "",
+          "name": "3️⃣",
+          "code": "three",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/33-20e3.svg"
+        },
+        {
+          "id": "",
+          "name": "4️⃣",
+          "code": "four",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/34-20e3.svg"
+        }
+      ]
+    },
+    {
+      "id": "1547847957934514176",
+      "type": "Default",
+      "timestamp": "2026-09-11T14:55:10.796+09:00",
+      "timestampEdited": "2026-09-17T16:04:45.039+09:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [
+        {
+          "id": "1547847955963318293",
+          "url": "https://cdn.discordapp.com/attachments/1547845518481432606/1547847955963318293/2-2__Final-Project_.pdf?ex=6b13a73e&is=6b1255be&hm=e2d5ec9f55afb20302ea05afd6fdf59c151c00af0e18de4ae8cee1cd48f78ea0&",
+          "fileName": "2-2__Final-Project_.pdf",
+          "fileSizeBytes": 339679
+        },
+        {
+          "id": "1547847956424687636",
+          "url": "https://cdn.discordapp.com/attachments/1547845518481432606/1547847956424687636/3_Final-Project_.pdf?ex=6b13a73e&is=6b1255be&hm=9e3bd50328cb2f9151d49e891e0aa37dd67ee3163b0f82558902189b7add74ec&",
+          "fileName": "3_Final-Project_.pdf",
+          "fileSizeBytes": 963775
+        },
+        {
+          "id": "1547847956810698783",
+          "url": "https://cdn.discordapp.com/attachments/1547845518481432606/1547847956810698783/4_Final-Project_.hwpx?ex=6b13a73e&is=6b1255be&hm=88879fc3c30c221a3a986c9cf1cbf68cca01415e47ccb0c9c0931823225af2e3&",
+          "fileName": "4_Final-Project_.hwpx",
+          "fileSizeBytes": 33194
+        },
+        {
+          "id": "1547847957158830090",
+          "url": "https://cdn.discordapp.com/attachments/1547845518481432606/1547847957158830090/1_AI_Final-Project_.pdf?ex=6b13a73e&is=6b1255be&hm=4f50949f1b4ba81072b82f80ec831b61c2bfd3ae1add58cc124683fa436cbc8d&",
+          "fileName": "1_AI_Final-Project_.pdf",
+          "fileSizeBytes": 11825171
+        },
+        {
+          "id": "1547847957523595344",
+          "url": "https://cdn.discordapp.com/attachments/1547845518481432606/1547847957523595344/2-1__Final-Project_.pdf?ex=6b13a73e&is=6b1255be&hm=6264f66c92bac9d4dfc1ea14b10dfdbd06c49ecef87853b2e4c99a40f4c4bf71&",
+          "fileName": "2-1__Final-Project_.pdf",
+          "fileSizeBytes": 272419
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1549243993395691601",
+      "type": "Default",
+      "timestamp": "2026-09-15T11:22:31.587+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "# \uD83D\uDCE2 [중요] 파이널 프로젝트 안내(리마인드)\n\n안녕하세요, 마리너 여러분.\n〈코디세이 AI 네이티브〉 수료를 위한 마지막 과정인 파이널 프로젝트를 안내드립니다.\n이번 프로젝트는 그동안 익힌 AI 활용 역량을 바탕으로, 교육생이 직접 AI 기반 서비스 또는 AI Agent를 기획하고 개발하는 과정입니다.\n약 한 달반 동안 기획부터 결과물 완성까지 진행해야 하므로, 프로젝트 기간과 팀의 역량을 고려하여 실현 가능한 주제를 선정해 주세요!!\n\n\uD83D\uDEA8 AI 네이티브 응용 단계에 진입한 교육생만 신청 가능합니다!\n\n━━━━━━━━━━━━━━━━━━━━\n\uD83D\uDC65 팀 구성 및 소통 채널\n1️⃣ (자율/온라인)파이널 프로젝트 관련 소통을 위한 디스코드 전용 채널이 개설될 예정입니다.\n해당 채널에서 관심 있는 주제와 아이디어를 공유하고, 함께 프로젝트를 수행할 팀원을 자유롭게 모집해 주세요.\n2️⃣ (오프라인) 또한 오프라인에서 소통할 수 있는 자리를 9. 17.(목) 17:30부터 마련할 예정이니, 참석하셔서 팀원을 모집해 보세요!\n (오프라인) 또한 오프라인에서 소통할 수 있는 자리를 9. 17.(목) 17:30부터 마련할 예정이니, 참석하셔서 팀원을 모집해 보세요!\n3️⃣ (기타) 해당 방식의 팀원 모집에 어려움을 느끼시는 교육생은 운영진에게 별도 요청을 주시면 Term-Project와 같은 방식으로 팀 구성 도와드리겠습니다.\n\n✅ 팀은 4~6인으로 구성할 수 있습니다. 구성 전, 후 팀원들과 논의하여 자유롭게 주제를 선정한 후 결과물을 완성하게 됩니다.\n✅ 필요 시 예시 주제를 별도로 제공할 예정입니다.\n━━━━━━━━━━━━━━━━━━━━\n\uD83E\uDD1D 멘토링 및 수행 지원\n팀 구성이 완료되면 각 팀에 전담 멘토가 배정될 예정입니다.\n\n멘토님은\n기술적 조언 및 결과물 피드백\n2주에 1회 정기 진도 점검을 통해 프로젝트 수행에 필요한 전반적인 지원\n을 담당하실 예정입니다!\n\n멘토님은 프로젝트 수행을 지원하는 조력자이며, 프로젝트의 기획과 수행은 교육생이 주도적으로 진행하여야합니다.\n━━━━━━━━━━━━━━━━━━━━\n\uD83D\uDCCC 향후 일정\n9월 3주~9월 4주 │ 교육생 팀 구성(4~6인)\n9월 5주 │ 프로젝트 주제 선정, 역할 분담 및 신청 접수\n10월 1주~11월 1주 │ 프로젝트 수행 및 멘토링\n11월 2주 │ 프로젝트 발표·평가 및 피드백\n11월 3주 │ 평가 결과 보완·재제출 및 최종 결과 발표\n\n※ 프로젝트 신청은 코디세이 플랫폼에서 진행할 예정입니다.\n━━━━━━━━━━━━━━━━━━━━\n\uD83D\uDCCA 평가 요소\n프로젝트 기획 및 창의성\n기술적 완성도\n실용 가능성\n팀 구성 및 협업체계\n발표 및 전달력\n\n※ 평가 기준에 미치지 못한 경우, 피드백을 반영하여 보완한 후 다시 제출 예정입니다.\n━━━━━━━━━━━━━━━━━━━━\n\uD83D\uDCC1 제출물\n프로젝트 결과물 │ 시작품, 시제품, AI 기반 서비스 등\n프로젝트 관련 자료 │ 계획서, 결과보고서, 발표자료, 이미지, 시연 영상 등\n\n※  제출 방법은 추후 디스코드 전용 채널을 통해 안내드리겠습니다.\n\n세부 안내와 질의응답은 디스코드 전용 채널 및 Final-Project 설명회 때 안내드릴 예정입니다.\n\n그동안 쌓아온 역량과 아이디어를 파이널 프로젝트에서 마음껏 펼쳐주시기 바랍니다.\n감사합니다.",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDEA8",
+          "code": "rotating_light",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f6a8.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDC65",
+          "code": "busts_in_silhouette",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f465.svg"
+        },
+        {
+          "id": "",
+          "name": "1️⃣",
+          "code": "one",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/31-20e3.svg"
+        },
+        {
+          "id": "",
+          "name": "2️⃣",
+          "code": "two",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/32-20e3.svg"
+        },
+        {
+          "id": "",
+          "name": "3️⃣",
+          "code": "three",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/33-20e3.svg"
+        },
+        {
+          "id": "",
+          "name": "✅",
+          "code": "white_check_mark",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83E\uDD1D",
+          "code": "handshake",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f91d.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDCCC",
+          "code": "pushpin",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4cc.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDCCA",
+          "code": "bar_chart",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4ca.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDCC1",
+          "code": "file_folder",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4c1.svg"
+        }
+      ]
+    },
+    {
+      "id": "1549244063738368000",
+      "type": "Default",
+      "timestamp": "2026-09-15T11:22:48.358+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "# \uD83D\uDCE2  AI 네이티브 Final-Project 설명회 및 수요조사 안내(리마인드)\n\n안녕하세요. 마리너 여러분 \uD83D\uDE00 \n Final-Project의 원활한 진행을 위해, 설명회를 개최하오니 많은 참여 부탁드립니다.\n\n\uD83C\uDFAF 참여대상: AI 응용 학습 단계에 진입한 교육생\n\n\uD83D\uDCC5 행사 일정 안내\n\n> **9월 17일(목) 16:30~18:30**\n\n1️⃣ 1부 Final-Project 소개(16:30~17:00): 추진일정, 팀 빌딩, 평가배점 등\n2️⃣ 2부 예시 주제 안내(17:00~17:20)\n3️⃣ 3부 팀 매칭데이(17:30~18:30, 간식 제공 예정)\n\n\uD83D\uDEA8 상기 일정은 운영상 변동이 있을 수 있습니다. 변동 시, 디스코드 공지사항에 안내하도록 하겠습니다.\n\n\uD83D\uDD52  3부까지 진행 시, 출입 시간 2시간 인정\n\n✅  수요조사 참여하기\n참여를 희망하시는 분들은 아래 링크를 통해 신청해주세요! \uD83D\uDC47\n\n\uD83D\uDD17 신청 링크: https://forms.gle/gDv84W5FZHV7bDNV8\n\n\uD83D\uDEAB [ 주의사항 및 참고사항 ]\n\n- 본 프로그램은 3단계 AI 응용 학습에 진입한 교육생만 참여 가능합니다.\n - 3단계 AI 응용 학습 대상자가 아닌 경우 신청 및 참여가 불가능합니다.\n- 신청 폼을 작성한 교육생만 행사 참여가 가능합니다. 신청하지 않으신 경우 행사 참여가 제한됩니다.\n- 인원 제한이 있는 프로그램이므로 일정 확인 후 신중하게 신청 부탁드립니다.\n- 선착순 50명 모집으로 조기 마감될 수 있습니다.\n- 원활한 진행을 위해 10분 전까지 입실해 주시기 바랍니다.\n\n마리너 여러분의 많은 관심과 참여 부탁드립니다. 감사합니다!",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [
+        {
+          "title": "AI 네이티브 Final-Project 설명회 수요조사",
+          "url": "https://forms.gle/gDv84W5FZHV7bDNV8",
+          "timestamp": null,
+          "description": "\uD83D\uDCE2 AI 네이티브 Final-Project 설명회 및 수요조사 안내\n안녕하세요. 마리너 여러분 \uD83D\uDE00\nFinal-Project의 원활한 진행을 위해 설명회를 개최하니 많은 참여 부탁드립니다.\n\uD83C\uDFAF 참여대상: AI 응용 학습 단계에 진입한 교육생\n\uD83D\uDCC5 행사 일정 안내\n1️⃣ 1부 Final-Project 소개 (16:30...",
+          "thumbnail": {
+            "url": "https://images-ext-1.discordapp.net/external/FVUZmZrHxO0M1MPaWQqjQDDjBMPXseXhIUDnZiZEL3w/https/lh4.googleusercontent.com/gbZ0ml2QInMW5wIZekq8C8dPC24ShzxWfb0azdwllubBIswVLWtZ_vacR7UvdRyjolv72kQ5EYYHXI0%3Dw1200-h630-p",
+            "canonicalUrl": "https://lh4.googleusercontent.com/gbZ0ml2QInMW5wIZekq8C8dPC24ShzxWfb0azdwllubBIswVLWtZ_vacR7UvdRyjolv72kQ5EYYHXI0=w1200-h630-p",
+            "width": 200,
+            "height": 200
+          },
+          "images": [],
+          "fields": [],
+          "inlineEmojis": [
+            {
+              "id": "",
+              "name": "\uD83D\uDCE2",
+              "code": "loudspeaker",
+              "isAnimated": false,
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+            },
+            {
+              "id": "",
+              "name": "\uD83D\uDE00",
+              "code": "grinning",
+              "isAnimated": false,
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f600.svg"
+            },
+            {
+              "id": "",
+              "name": "\uD83C\uDFAF",
+              "code": "dart",
+              "isAnimated": false,
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f3af.svg"
+            },
+            {
+              "id": "",
+              "name": "\uD83D\uDCC5",
+              "code": "date",
+              "isAnimated": false,
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4c5.svg"
+            },
+            {
+              "id": "",
+              "name": "1️⃣",
+              "code": "one",
+              "isAnimated": false,
+              "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/31-20e3.svg"
+            }
+          ]
+        }
+      ],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDE00",
+          "code": "grinning",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f600.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83C\uDFAF",
+          "code": "dart",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f3af.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDCC5",
+          "code": "date",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4c5.svg"
+        },
+        {
+          "id": "",
+          "name": "1️⃣",
+          "code": "one",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/31-20e3.svg"
+        },
+        {
+          "id": "",
+          "name": "2️⃣",
+          "code": "two",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/32-20e3.svg"
+        },
+        {
+          "id": "",
+          "name": "3️⃣",
+          "code": "three",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/33-20e3.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDEA8",
+          "code": "rotating_light",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f6a8.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDD52",
+          "code": "clock3",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f552.svg"
+        },
+        {
+          "id": "",
+          "name": "✅",
+          "code": "white_check_mark",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDC47",
+          "code": "point_down",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f447.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDD17",
+          "code": "link",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f517.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDEAB",
+          "code": "no_entry_sign",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f6ab.svg"
+        }
+      ]
+    },
+    {
+      "id": "1550319205017059409",
+      "type": "Default",
+      "timestamp": "2026-09-18T10:35:02.014+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "## [안내] 팀 디스코드 채널 개설\n\n안녕하세요, 마리너 여러분 \uD83D\uDC4B \n\n팀 구성이 완료되면, 별도 팀 채널을 만들어 드립니다.\n별도의 조별 소통창구를 활용하셔도 되지만,  상세 기획서 제출 등은 해당 팀 채널을 통해 이루어지니 확인 필수! ✅",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "✅",
+            "code": "white_check_mark",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+          },
+          "count": 2,
+          "users": [
+            {
+              "id": "275781576351285248",
+              "name": "w_seong_04",
+              "discriminator": "0000",
+              "nickname": "최우성",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+            },
+            {
+              "id": "1514544714798334004",
+              "name": "2dion_off",
+              "discriminator": "0000",
+              "nickname": "이동인_2dion",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1514544714798334004/1a428339a0c8b9b2ae1cbe09304667c7.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDC4B",
+          "code": "wave",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44b.svg"
+        },
+        {
+          "id": "",
+          "name": "✅",
+          "code": "white_check_mark",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+        }
+      ]
+    },
+    {
+      "id": "1553925545169920140",
+      "type": "Default",
+      "timestamp": "2026-09-28T09:25:20.509+09:00",
+      "timestampEdited": "2026-09-28T10:27:15.243+09:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@everyone\n\n# \uD83D\uDCE2 [__**AI  응용**__] Final-Project 팀 구성 안내 및 상세 기획서 제출 요청\n\n안녕하세요. 마리너 여러분! 다들 즐거운 한가위 되셨을까요? \uD83D\uDE0A \n\n지난 2주간 팀 구성 및 주제 선정을 요청드렸었습니다. 팀을 구성하신 분들도 계시지만, 아쉽게도 아직 팀을 구성하지 못한 분들을 위해서 오늘부터 운영진이 지난 Term-Project때처럼 **__랜덤 팀 구성__**을 도와드릴 예정입니다.\n\n\uD83D\uDCCC 안내 사항\n대상 : 아직 Final-Project 팀 구성을 마치지 못한 마리너\n방법 : 랜덤으로 일괄 팀 구성 및 해당 팀 전용 디스코드 채널 개설 \n\n✅ 랜덤 팀 구성을 희망하지 않는 경우, 개인 DM 주세요!!\n\n--------------------------------------------------------------------------------------------------------\n\n\uD83D\uDEA8 또한, 아직까지 상세 기획서를 제출하지 않은 팀들이 많습니다!!!!!\n\n> 상세 기획서를 제출하셔야 전담 멘토 매칭 및 운영진이 Final-Project 진행 승인을 해드릴 수 있다는 점!! 꼭 유념해주시기 바라며, Final-Project는 11월 1주차까지 진행 예정이므로 늦어도 **__이번주까지는__** 제출 부탁드립니다. \uD83D\uDC4F",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [
+        {
+          "id": "1553925544855470120",
+          "url": "https://cdn.discordapp.com/attachments/1547845518481432606/1553925544855470120/4_Final-Project_.hwpx?ex=6b1359f0&is=6b120870&hm=06f58b29bf45a7157974260dc03c29d5207f1e6782319bdf429da080fbd17543&",
+          "fileName": "4_Final-Project_.hwpx",
+          "fileSizeBytes": 33194
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1514551325692792933",
+              "name": "chalee6110",
+              "discriminator": "0000",
+              "nickname": "루키마리너1기_이창훈",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1514551325692792933/5445ffd7ffb201a98393cbdf684ea4b1.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDE0A",
+          "code": "blush",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f60a.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDCCC",
+          "code": "pushpin",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4cc.svg"
+        },
+        {
+          "id": "",
+          "name": "✅",
+          "code": "white_check_mark",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDEA8",
+          "code": "rotating_light",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f6a8.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDC4F",
+          "code": "clap",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44f.svg"
+        }
+      ]
+    },
+    {
+      "id": "1554709769212661771",
+      "type": "Reply",
+      "timestamp": "2026-09-30T13:21:34.091+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "## \uD83D\uDCE2 [AI  응용] Final-Project 랜덤 팀 구성 안내\n\n안녕하세요. 마리너 여러분!  \uD83D\uDE0A \n\n사전에 공지드린대로 팀을 구성하지 못한 분들 및 최소 팀원수 미달(4인 이상)조를 대상으로 Final-Project 랜덤 팀 구성을 완료하였습니다.\n\n\uD83D\uDCCC 팀원 확인\n> 방법 : 같은 팀이 되신분들이 소통 하실 수 있게, 현재 조별 디스코드 채널 개설 및 향후 진행해야할 사항을 안내드렸으니 확인 부탁드립니다.\n\n✅ 랜덤 팀 구성에 문의가 있는 경우, 개인 DM 주세요!!",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "reference": {
+        "type": "Default",
+        "messageId": "1553925545169920140",
+        "channelId": "1547845518481432606",
+        "guildId": "1483360220108292157"
+      },
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDE0A",
+          "code": "blush",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f60a.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDCCC",
+          "code": "pushpin",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4cc.svg"
+        },
+        {
+          "id": "",
+          "name": "✅",
+          "code": "white_check_mark",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+        }
+      ]
+    },
+    {
+      "id": "1555036214107840626",
+      "type": "Default",
+      "timestamp": "2026-10-01T10:58:44.619+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "## \uD83D\uDCE2 [AI  응용] Final-Project 추가 예시 주제 소개\n\n안녕하세요. 마리너 여러분!  \uD83D\uDE0A \n\nFinal-Project 진행에 어려움은 없으신가요?!\n\n아직 주제 선정에 어려움을 겪고 계시는 교육생 분들을 위해, 기업의 PBL 예시 주제를 전달 드립니다. 지난번 예시로 드린 주제보다 좀 더 현업 문제에 가까운 주제로 선정되어 있으니 관심 있으신 교육생 분들은 Final-Project 주제로 선택하셔도 좋을 듯 해요!\n\n\uD83D\uDE80 남은 기간 Final-Project도 파이팅입니다!!",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [
+        {
+          "id": "1555036213331759104",
+          "url": "https://cdn.discordapp.com/attachments/1547845518481432606/1555036213331759104/PBL_.pdf?backend=b2&ex=6b136fd4&is=6b121e54&hm=7e885b89d0829881b71019e1d58ea6c4b1cf8a6b760fc6063b571e34a21d1474&",
+          "fileName": "PBL_.pdf",
+          "fileSizeBytes": 65442
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDE0A",
+          "code": "blush",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f60a.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDE80",
+          "code": "rocket",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f680.svg"
+        }
+      ]
+    },
+    {
+      "id": "1556828359898701899",
+      "type": "Default",
+      "timestamp": "2026-10-06T09:40:05.472+09:00",
+      "timestampEdited": "2026-10-06T09:53:51.725+09:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@everyone\n\n# \uD83D\uDCE2 [__**AI  응용**__] Final-Project 상세 기획서 및 멘토 관련 안내\n\n안녕하세요. 마리너 여러분! 연휴는 다들 잘 보내셨을까요? \uD83D\uDE0A \n\n지난 공지에서 되도록 연휴 전까지 상세 기획서 제출을 요청 드렸었습니다.\n\n이는, 상세 기획서가 제출되어야 멘토 배정부터 운영자 승인까지의 후속 절차가 진행될 수 있으며, Final-Project 제출일 또한 11월 첫 주차까지로 예정되어 있어 전체 일정상 원활한 진행을 위한 것이기도 합니다.\n\n\uD83D\uDEA8  하여, 아직까지 상세 기획서를 제출하지 않으신 팀은 **__이번 주 연휴__**까지는 제출을 부탁드리고자합니다.\n\n\uD83D\uDCCC 기타 사항\n- 혹시 팀 배정이 안되신 분은 개인 DM 주세요!!\n- 확인방법: 디스코드 Final-Project 카테고리에서 조 배정 유무(배정된 조만 표시 됩니다.)\n\n✅ 랜덤 팀 구성을 희망하지 않는 경우, 개인 DM 주세요!!\n✅ 팀 구성 상황에 따라 운영진이 개입하여 팀원 구성 조율할 수 있습니다!!",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "✅",
+            "code": "white_check_mark",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1514544714798334004",
+              "name": "2dion_off",
+              "discriminator": "0000",
+              "nickname": "이동인_2dion",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1514544714798334004/1a428339a0c8b9b2ae1cbe09304667c7.png?size=512"
+            }
+          ]
+        },
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1234419356805627958",
+              "name": "kims9006",
+              "discriminator": "0000",
+              "nickname": "N마리너_김상훈",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1234419356805627958/9798062bfc99f3da9724029bfe0f6656.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDE0A",
+          "code": "blush",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f60a.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDEA8",
+          "code": "rotating_light",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f6a8.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDCCC",
+          "code": "pushpin",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4cc.svg"
+        },
+        {
+          "id": "",
+          "name": "✅",
+          "code": "white_check_mark",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+        }
+      ]
+    },
+    {
+      "id": "1559801164881727489",
+      "type": "Default",
+      "timestamp": "2026-10-14T14:32:57.412+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "# \uD83D\uDCE2 [중요] 파이널 프로젝트 추가 팀 구성 안내\n\n안녕하세요. 마리너 여러분! 파이널 프로젝트는 잘 진행되고 있으신가요~? \uD83D\uDE0A \n\n현재 파이널 프로젝트를 진행한 지 2주가 지났고, 앞으로 약 4주가 남았습니다. 남은 기간동안 전담 멘토분과 함께 원하는 결과물을 얻으시길 응원합니다!\n\n추가로 응용단계(3단계)를 뒤늦게 진입하셔서, 아직 팀을 구성하지 못한 분들은 **__랜덤 팀 구성__**을 도와드릴 예정입니다. 개인 DM, 본 공지글에 이모지 표시 등으로 원하시는 분은 꼭!!! 의사를 남겨주세요. (일정상 이번이 팀 구성을 지원해드릴 수 있는 마지막 기회입니다!!!)\n\n\uD83D\uDCCC 안내 사항\n대상 : 아직 Final-Project 팀 구성을 마치지 못한 마리너\n방법 : 랜덤으로 일괄 팀 구성 및 해당 팀 전용 디스코드 채널 개설 \n\n✅ 랜덤 팀 구성을 희망하지 않는 경우, 개인 DM 주세요!!",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDE0A",
+          "code": "blush",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f60a.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDCCC",
+          "code": "pushpin",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4cc.svg"
+        },
+        {
+          "id": "",
+          "name": "✅",
+          "code": "white_check_mark",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+        }
+      ]
+    },
+    {
+      "id": "1559839288529788951",
+      "type": "Reply",
+      "timestamp": "2026-10-14T17:04:26.798+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "\uD83D\uDCCC 추가로 현재 진행중인 팀에서도 디스코드로 연락이 안되거나 참여율이 저조하신 분이 계시면 개인 DM 주세요!!",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "reference": {
+        "type": "Default",
+        "messageId": "1559801164881727489",
+        "channelId": "1547845518481432606",
+        "guildId": "1483360220108292157"
+      },
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCCC",
+          "code": "pushpin",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4cc.svg"
+        }
+      ]
+    },
+    {
+      "id": "1564161032925089876",
+      "type": "Default",
+      "timestamp": "2026-10-26T15:17:30.956+09:00",
+      "timestampEdited": "2026-10-26T15:33:54.82+09:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "# [공지]\u00A0파이널\u00A0프로젝트\u00A0최종\u00A0평가\u00A0및\u00A0결과물\u00A0제출\u00A0안내 \uD83D\uDCE2 \n\n## 안녕하세요.\u00A0마리너 여러분. @everyone\n## 어느덧 6주 간의 파이널 프로젝트 중 **__2주밖에__** 남지 않았습니다!!\n\n파이널\u00A0프로젝트\u00A0최종\u00A0평가\u00A0및\u00A0결과물\u00A0제출과\u00A0관련된\u00A0상세\u00A0일정을\u00A0안내해\u00A0드립니다.\u00A0\n사전\u00A0공지해\u00A0드린\u00A0대로\u00A0최종\u00A0평가는\u00A0**__오프라인\u00A0발표\u00A0평가__**로\u00A0진행되며,\u00A0세부\u00A0사항은\u00A0아래\u00A0내용을\u00A0확인해\u00A0주시기\u00A0바랍니다.\n\n<평가\u00A0일정\u00A0및\u00A0진행\u00A0방식>\n- 평가\u00A0일시:\u00A011월\u00A012일(목)\u00A0~\u00A013일(금)\u00A013:00\u00A0~\u00A018:00 \n(※\u00A0팀\u00A0신청\u00A0수요가\u00A0많아질\u00A0경우,\u00A0추가 평가 일정이 개설될 수 있습니다.)\n- 평가\u00A0방식:\u00A0오프라인\u00A0발표\u00A0평가\u00A0(팀당\u00A0총\u00A020분\u00A0진행)\n➡️ 발표\u00A0및\u00A0질의\u00A0(10분):\u00A010분\u00A0내외의\u00A0팀\u00A0발표\u00A0+\u00A010분\u00A0질의응답\n➡️ 팀\u00A0평가\u00A0(10분):\u00A0심사\u00A0및\u00A0평가\u00A0시간\n- 발표\u00A0인원:\u00A0팀\u00A0전원이\u00A0참석할\u00A0필요는\u00A0없으며,\u00A0당일\u00A0발표를\u00A0담당하실\u00A0팀장\u00A0또는\u00A0팀원\u00A01명만\u00A0참석하시면\u00A0됩니다.\n- 발표\u00A0내용:\u00A0기획\u00A0의도,\u00A0결과물의\u00A0핵심\u00A0포인트,\u00A0팀\u00A0내\u00A0역할\u00A0분담,\u00A0최종\u00A0결과물\u00A0시연을\u00A010분\u00A0분량으로\u00A0요약하여\u00A0발표해\u00A0주시면\u00A0됩니다.\n- 발표\u00A0형식:\u00A0최종\u00A0결과물은\u00A0코디세이\u00A0플랫폼\u00A0내\u00A0제출한\u00A0깃허브(GitHub)\u00A0링크를\u00A0발표하는\u00A0내용으로\u00A0진행됩니다.\u00A0다만,\u00A0당일\u00A0발표시\u00A0깃허브\u00A0링크\u00A0외에도\u00A0팀\u00A0판단하에\u00A0효과적인\u00A0다른\u00A0형식(PPT, 웹 페이지 활용\u00A0등)을\u00A0**__자유롭게\u00A0준비__**하여\u00A0진행하셔도\u00A0무방합니다.\n\n<결과물\u00A0제출\u00A0및\u00A0평가\u00A0신청\u00A0방법>\n기존\u00A0텀\u00A0프로젝트와\u00A0마찬가지로\u00A0코디세이\u00A0플랫폼을\u00A0통해\u00A0신청 주셔야 합니다.\n- 신청\u00A0일시:\u00A010월\u00A026일(월)\u00A015:00\u00A0~\u00A011월 8일(일) 18:00 혹은 슬롯 마감\u00A0시까지\u00A0(선착순\u00A0마감)\n- 신청\u00A0절차:\n1️⃣ 코디세이\u00A0플랫폼\u00A0접속\n2️⃣ 담당\u00A0전문가\u00A0[코디세이대전]\u00A0선택\n3️⃣ 최종\u00A0결과물(깃허브\u00A0링크\u00A0등)\u00A0첨부\n4️⃣ 원하는\u00A0평가\u00A0시간대\u00A0선택\n5️⃣ [평가\u00A0요청]\u00A0버튼\u00A0클릭\n- 시간대\u00A0선택\u00A0안내\n평가일\u00A0(목)13:30부터, (토) 13:00부터\u00A018:00\u00A0사이\u00A030분\u00A0단위\u00A0슬롯으로\u00A0개방됩니다.\u00A0마감된\u00A0시간대의\u00A0슬롯은\u00A0선택이\u00A0불가하므로,\u00A026일\u00A015시에\u00A0맞춰\u00A0빠르게\u00A0접속하여\u00A0신청하시길\u00A0권장합니다.\n\n\uD83D\uDEA8\u00A0필수\u00A0유의사항\u00A0(제출\u00A0전\u00A0반드시\u00A0확인)\n- 평가\u00A0포인트\u00A0요건:\u00A0팀장을\u00A0포함한\u00A0모든\u00A0팀원의\u00A0평가\u00A0포인트가\u00A0100\u00A0포인트\u00A0이상이어야\u00A0신청이\u00A0가능합니다.\u00A0부족한\u00A0인원이\u00A0없는지\u00A0사전에\u00A0반드시\u00A0확인해\u00A0주세요. (요청 시 지급 드립니다!)\n- 제출\u00A0버튼\u00A0및\u00A0수정\u00A0불가\u00A0주의:\u00A0시스템상\u00A0별도의\u00A0'제출'\u00A0버튼이\u00A0없으며,\u00A0[평가\u00A0요청]\u00A0버튼을\u00A0누르는\u00A0순간\u00A0최종\u00A0제출\u00A0및\u00A0평가\u00A0날짜\u00A0확정으로\u00A0처리됩니다.\u00A0제출\u00A0완료\u00A0후에는\u00A0결과물을\u00A0수정하거나\u00A0파일을\u00A0다시\u00A0올릴\u00A0수\u00A0없습니다.\n- 첨부파일\u00A0누락\u00A0주의:\u00A0첨부파일이\u00A0누락된\u00A0상태로\u00A0평가\u00A0요청을\u00A0누를\u00A0경우\u00A0미제출로\u00A0간주됩니다.\u00A0버튼을\u00A0누르기\u00A0전,\u00A0깃허브\u00A0링크\u00A0등\u00A0결과물이\u00A0정상적으로\u00A0첨부되었는지\u00A0다시\u00A0한번\u00A0확인해\u00A0주세요.\n- 제출\u00A0책임:\u00A0프로젝트를\u00A0완성했더라도\u00A0플랫폼에서\u00A0기한\u00A0내에\u00A0평가\u00A0요청을\u00A0완료하지\u00A0않거나\u00A0첨부파일이\u00A0누락되면\u00A0**__'평가\u00A0미신청'__**으로\u00A0간주됩니다.\u00A0팀장님께서는\u00A0꼼꼼히\u00A0확인하여\u00A0최종\u00A0제출을\u00A0완료해\u00A0주시기\u00A0바랍니다.\n\n감사합니다. \uD83D\uDE47",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "828519622554419220",
+              "name": "sungbin45",
+              "discriminator": "0000",
+              "nickname": "N마리너_최성빈",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/828519622554419220/a073f27f4515291fe77927650169c117.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        },
+        {
+          "id": "",
+          "name": "➡️",
+          "code": "arrow_right",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/27a1.svg"
+        },
+        {
+          "id": "",
+          "name": "1️⃣",
+          "code": "one",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/31-20e3.svg"
+        },
+        {
+          "id": "",
+          "name": "2️⃣",
+          "code": "two",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/32-20e3.svg"
+        },
+        {
+          "id": "",
+          "name": "3️⃣",
+          "code": "three",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/33-20e3.svg"
+        },
+        {
+          "id": "",
+          "name": "4️⃣",
+          "code": "four",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/34-20e3.svg"
+        },
+        {
+          "id": "",
+          "name": "5️⃣",
+          "code": "five",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/35-20e3.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDEA8",
+          "code": "rotating_light",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f6a8.svg"
+        }
+      ]
+    },
+    {
+      "id": "1564512024405217364",
+      "type": "Default",
+      "timestamp": "2026-10-27T14:32:13.846+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "# [공지] 파이널 프로젝트 결과물 제출 수정 안내 \uD83D\uDCE2 \n\n## 안녕하세요. 마리너 여러분 @everyone\n\n어제 공지에서 수정된 부분이 있어 말씀드립니다.\n\n(기존)\n- 제출\u00A0버튼\u00A0및\u00A0수정\u00A0불가\u00A0주의:\u00A0시스템상\u00A0별도의\u00A0'제출'\u00A0버튼이\u00A0없으며,\u00A0[평가\u00A0요청]\u00A0버튼을\u00A0누르는\u00A0순간\u00A0최종\u00A0제출\u00A0및\u00A0평가\u00A0날짜\u00A0확정으로\u00A0처리됩니다.\u00A0제출\u00A0완료\u00A0후에는\u00A0결과물을\u00A0수정하거나\u00A0파일을\u00A0다시\u00A0올릴\u00A0수\u00A0없습니다.\n\n(수정)\n- 제출\u00A0버튼\u00A0및\u00A0수정\u00A0불가\u00A0주의:\u00A0시스템상\u00A0별도의\u00A0'제출'\u00A0버튼이\u00A0없으며,\u00A0[평가\u00A0요청]\u00A0버튼을\u00A0누르는\u00A0순간\u00A0제출\u00A0및\u00A0평가\u00A0날짜\u00A0확정으로\u00A0처리됩니다.\u00A0일정 상 이유로 **__사전에 평가 슬롯은 미리 예약이 가능하나__**, ⚠️⚠️⚠️ __**11월 8일(일) 18시 제출 마감시간 이후**__ 결과물을\u00A0수정하거나\u00A0파일을\u00A0다시\u00A0올리는 등의 행위가 발견되면 평가에서 **__감점__** 되오니 이 점 특히 주의바랍니다.\n\n관련하여 문의 있으시면 편히 의견 남겨주세요.\n\n감사합니다! \uD83D\uDE0A",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 2,
+          "users": [
+            {
+              "id": "488923880669577238",
+              "name": "didim5051",
+              "discriminator": "0000",
+              "nickname": "루키마리너 1기_이미지",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/488923880669577238/c576057032a4edb4bf60883501db73a6.png?size=512"
+            },
+            {
+              "id": "1234419356805627958",
+              "name": "kims9006",
+              "discriminator": "0000",
+              "nickname": "N마리너_김상훈",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1234419356805627958/9798062bfc99f3da9724029bfe0f6656.png?size=512"
+            }
+          ]
+        },
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "828519622554419220",
+              "name": "sungbin45",
+              "discriminator": "0000",
+              "nickname": "N마리너_최성빈",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/828519622554419220/a073f27f4515291fe77927650169c117.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        }
+      ]
+    },
+    {
+      "id": "1565285400933564516",
+      "type": "Default",
+      "timestamp": "2026-10-29T17:45:21.179+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "[공지] 파이널 프로젝트 11월 멘토링 예약 \uD83D\uDCE2\n\n안녕하세요 마리너 여러분 @everyone \n파이널 프로젝트 최종 제출일이 11/8일 입니다!\n\n**다음주 멘토링이 중요할 것으로 예상되오나, 내일부터 올인원 교육생들도 멘토링 예약을 진행하시기 때문에 빠르게 멘토링 예약이 필요합니다.\n\n11월 첫주 멘토님들 스케줄 확인 하신 후, 파이널 프로젝트 멘토링 예약 하고 싶으신 분은 저에게 DM 부탁드립니다!**\n\n(어떤 멘토님, 몇요일, 몇시에, 멘토링 인원 명단)",
+      "author": {
+        "id": "1517036847551877154",
+        "name": "gyoyugdamdangja_yunhyirang_70655",
+        "discriminator": "0000",
+        "nickname": "CodysseySPT_란",
+        "color": "#2ECC71",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "attachments": [
+        {
+          "id": "1565285400208089139",
+          "url": "https://cdn.discordapp.com/attachments/1547845518481432606/1565285400208089139/image.png?ex=6b132661&is=6b11d4e1&hm=794a049e857ca8b5eeaf40310eef48b49859bbede554981857f7b4f4e19a78c2&",
+          "fileName": "image.png",
+          "fileSizeBytes": 34624
+        },
+        {
+          "id": "1565285400602349579",
+          "url": "https://cdn.discordapp.com/attachments/1547845518481432606/1565285400602349579/image.png?ex=6b132661&is=6b11d4e1&hm=ab4329d8d1c86266b2894d248e127fb2db27d50b3a877b7a86b24ca603273998&",
+          "fileName": "image.png",
+          "fileSizeBytes": 3640
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        }
+      ]
+    },
+    {
+      "id": "1566607273768259745",
+      "type": "Default",
+      "timestamp": "2026-11-02T09:18:00.222+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "# [중요] 파이널 프로젝트 평가 요청 일정 및 신청 안내 \uD83D\uDCE2 \n\n안녕하세요. @everyone \n파이널 프로젝트 평가 신청과 관련하여 세부 사항을 안내해 드립니다.\n\n다음 주 11월 12일(목)과 13일(금) 양일간 파이널 프로젝트 평가가 진행됩니다.\n사전에 평가 위원들께 자료를 전달해야 하므로 원활한 진행을 위해 아래의 기한을 반드시 숙지해 주시기 바랍니다.\n\n[평가 및 접수 일정]\n- 평가 일자: 11월 12일(목) ~ 11월 13일(금)\n- 평가 신청 및 제출(깃허브) 기간: 10월 26일(월) 15:00 ~ 11월 8일(화) 오후 18시 혹은 슬롯 마감 시까시(선착순 마감)\n\n[안내 및 유의 사항]\n> - 평가 시간 신청: 원하시는 평가 시간이 있으신 경우, 접수가 시작되면 선착순으로 신청하여 일정 선점을 부탁드립니다.\n> - 깃허브(GitHub) 수정 제한 (중요): 보완 및 수정 작업은 11월 8일일(일) 오후 18시까지만 가능합니다. 공식 마감 시간 이후 제출된 깃허브에 새로운 커밋(수정 이력)이 발생할 경우 평가 점수에서 감점 처리되니 각별히 유의해 주시기 바랍니다.",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        }
+      ]
+    },
+    {
+      "id": "1566607504056647681",
+      "type": "Default",
+      "timestamp": "2026-11-02T09:18:55.127+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "(순서대로 목, 금) 현재 9자리 남았어요!! 팀원 스케줄 확인하시어 가능하면 자리 먼저 잡아주세요!! 자리가 생명입니다!!!",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [
+        {
+          "id": "1566607503544811540",
+          "url": "https://cdn.discordapp.com/attachments/1547845518481432606/1566607503544811540/image.png?ex=6b13586f&is=6b1206ef&hm=aa1580b901571464e0a2cd30d694a1d882824f4e1025ab3bd34d70c09a63e28c&",
+          "fileName": "image.png",
+          "fileSizeBytes": 11452
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "✅",
+            "code": "white_check_mark",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1514544714798334004",
+              "name": "2dion_off",
+              "discriminator": "0000",
+              "nickname": "이동인_2dion",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1514544714798334004/1a428339a0c8b9b2ae1cbe09304667c7.png?size=512"
+            }
+          ]
+        },
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1234419356805627958",
+              "name": "kims9006",
+              "discriminator": "0000",
+              "nickname": "N마리너_김상훈",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1234419356805627958/9798062bfc99f3da9724029bfe0f6656.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1566976824355848295",
+      "type": "Default",
+      "timestamp": "2026-11-03T09:46:27.948+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "## 평가 일정 수락(확정)은 내일 이후 순차적으로 진행 예정입니다.",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1234419356805627958",
+              "name": "kims9006",
+              "discriminator": "0000",
+              "nickname": "N마리너_김상훈",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1234419356805627958/9798062bfc99f3da9724029bfe0f6656.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1567070832243646525",
+      "type": "Default",
+      "timestamp": "2026-11-03T16:00:01.175+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "## 혹시 팀원 중 최소 평가 포인트(100포인트) 이하 때문에 신청이 안되시는거면 연락주세요!!",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1567073826179911710",
+      "type": "Default",
+      "timestamp": "2026-11-03T16:11:54.985+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "현재 평가슬롯 현황입니다. 혹시 목요일 오후 4시 이후에 신청하신 조 중에 금요일 오후 1시 반, 2시 팀과 교환 가능한 분이 계실지요?",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [
+        {
+          "id": "1567073825340788807",
+          "url": "https://cdn.discordapp.com/attachments/1547845518481432606/1567073825340788807/image.png?ex=6b13107a&is=6b11befa&hm=d8bcd4d69279c4a9e18b653ca5358efed069eaf37f168db6c4d8472cbd90c8a1&",
+          "fileName": "image.png",
+          "fileSizeBytes": 15792
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1568599921358143629",
+      "type": "Default",
+      "timestamp": "2026-11-07T21:16:04.429+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "# \uD83D\uDEA8 (중요) 파이널 프로젝트 슬롯\n\n> 현재 총 2개의 팀이 아직 제출 전입니다.\n\n플랫폼 버그로 인하여 해당 2개 팀을 위해 내일 오후 5시~6시까지 2개의 슬롯을 열어두었습니다. (4시 반 슬롯은 다른 팀 신청 예정임, 신청하더라도 최종 평가 일정 안내 시 반영)\n\n순서대로 금 14:30~15:00, 금 16:30~17:00이 평가 시간이니 착오 없으시길 바랍니다. ✅",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDEA8",
+          "code": "rotating_light",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f6a8.svg"
+        },
+        {
+          "id": "",
+          "name": "✅",
+          "code": "white_check_mark",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+        }
+      ]
+    },
+    {
+      "id": "1569202367331835965",
+      "type": "Default",
+      "timestamp": "2026-11-09T13:09:58.742+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "\uD83D\uDCE2 [공지] 2027년 대전 코디세이 CES 글로벌 연수 참가자 모집 안내\n\n교육생 여러분, 안녕하세요!\n\n글로벌 기술 혁신의 중심인 2027 CES 참관부터 미국 글로벌 빅테크 기업 탐방까지! 오직 코디세이 교육생만을 위해 준비된 특별한 여정의 주인공을 찾습니다. \uD83D\uDE80\n\n그동안 쌓아온 학습 몰입과 노력이 글로벌 무대의 도약으로 이어질 수 있도록 교육생분들의 적극적인 지원 바랍니다!\n\n\n✈️ 1. 연수 개요 \n\n☑️ 연수일정 : 2027년 1월 5일(화) ~ 1월 14일(목) (총 8박 10일)\n\n☑️ 연수지역 : 미국 라스베이거스(CES 참관), 샌프란시스코(빅테크 기업 탐방)\n\n☑️ 선발인원 : 대전 AI네이티브 4명(예비 2명 별도 선발) (※ 상황에 따라 선발 인원은 일부 변동될 수 있습니다.)\n\n\n\uD83D\uDCCC 2. 지원 자격 및 필수 요건\n\n☑️ 지원대상 : 대전 코디세이 AI네이티브 수료 예정자\n(※ 2026. 11. 30.(월)까지 수료 기준을 충족해야 하며, 미충족 시 선발 취소 및 취소 수수료는 본인 부담이오니 참고 바랍니다.)\n\n☑️ 필수 요건 :\n- 해외여행에 결격 사유가 없는 교육생(여권 미소지자, 여권 유효기간 만료자, 세금 체납, 범죄 전력, 군대미필자 등 참여 불가)\n- 대한민국 민법상 성인으로, 미국 ESTA 발급에 결격 사유가 없는 교육생\n- 사전 오리엔테이션(OT) 및 연수 전 일정에 빠짐없이 성실히 참여 가능한 자\n\n☑️ 선발 및 평가 기준(100점 만점 기준)\n\n☑️ 평가 방식: 동료평가 기여도(30점) + 출입 시간(30점) + 네트워킹 및 행사 참여도 (10점) + 지원서 정성 평가(30점/총 4문항) (고득점자 순 선발)\n\n☑️ 가점 항목 (최대 3점) : AICE 응시 이력(1점), 공인 어학 성적(1점), AI/SW 수상 실적(1점) [증빙 제출 필수!!]\n\n\n\uD83D\uDCC5 3. 모집 및 선발 일정\n\n☑️ 접수기간 : 2026. 11.6.(금) ~ 11. 11.(수) 11:59 (접수기한 결재일자 기준으로 수정 후 올리기)\n\n☑️ 심사기간 : 2026. 11. 12.(목) ~ 11. 13.(금)\n\n☑️ 최종 합격자 발표 : 2026. 11. 16.(월) (개별 안내 예정) (※ 운영 상황에 따라 조기 통보 가능)\n\n\n\uD83D\uDCE9 4. 신청 방법\n\n☑️ 제출 방법 : 이메일 접수(codyssey042@gmail.com)\n\n☑️ 제출 서류: 2027년 코디세이 우수교육생 CES 참관 글로벌 연수 지원서 (첨부파일 다운로드 후 작성해주세요!)\n- 기본 인적사항 및 지원 정보\n-  정량 가점 사항 (해당자에 한하여 증빙서류 별도 제출)\n-  (정성 평가 항목) 주요 평가 항목 기술서 (총 4개 문항/문항 당 300자 이내)\n-  서약 및 동의서\n\n희망하시는 교육생분들께서는 첨부드린 파일 꼼꼼히 확인 후 지원서 작성 부탁드립니다!\n\n감사합니다.\uD83D\uDE0A \n\n☑️ 문의처 : 대전 코디세이캠퍼스 교육운영팀(codyssey042@gmail.com/042-867-6205)",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDE80",
+          "code": "rocket",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f680.svg"
+        },
+        {
+          "id": "",
+          "name": "✈️",
+          "code": "airplane",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2708.svg"
+        },
+        {
+          "id": "",
+          "name": "☑️",
+          "code": "ballot_box_with_check",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2611.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDCCC",
+          "code": "pushpin",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4cc.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDCC5",
+          "code": "date",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4c5.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDCE9",
+          "code": "envelope_with_arrow",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e9.svg"
+        }
+      ]
+    },
+    {
+      "id": "1569202453763727381",
+      "type": "Default",
+      "timestamp": "2026-11-09T13:10:19.349+09:00",
+      "timestampEdited": "2026-11-09T13:10:45.375+09:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "# 많은 관심 부탁드립니다!!",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1569242485773832193",
+      "type": "Default",
+      "timestamp": "2026-11-09T15:49:23.724+09:00",
+      "timestampEdited": "2026-11-09T16:18:49.511+09:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "# \uD83D\uDEA8 (공지) 평가 일정표 및 추가 안내 사항\n\n## 안녕하세요 마리너 여러분! @everyone\n> ###  먼저 Final-Project를 진행하시느라 고생하셨다는 말씀을 드립니다. \uD83D\uDCAF\uD83D\uDE80 \n\n파이널\u00A0프로젝트\u00A0평가를 상세\u00A0안내해\u00A0드립니다.\u00A0\n사전\u00A0공지해\u00A0드린\u00A0대로\u00A0평가는\u00A0**__오프라인\u00A0발표\u00A0평가__**로\u00A0진행됩니다.\n\n<평가\u00A0일정\u00A0및\u00A0진행\u00A0방식>\n- 평가\u00A0일시:\u00A011월\u00A012일(목)\u00A0~\u00A013일(금)\u00A013:00\u00A0~\u00A018:00 \n- 평가\u00A0방식:\u00A0오프라인\u00A0발표\u00A0평가\u00A0(팀당\u00A0총\u00A030분\u00A0진행)\n- 평가 장소: 대전 이노베이션 아카데미 3층 2회의실\n\n➡️ 발표\u00A0및\u00A0질의\u00A0(20분):\u00A010분\u00A0내외의\u00A0팀\u00A0발표\u00A0+\u00A010분\u00A0질의응답\n➡️ 팀\u00A0평가\u00A0(10분):\u00A0심사\u00A0및\u00A0평가\u00A0시간\n\n- 발표\u00A0인원:\u00A0팀\u00A0전원이\u00A0참석할\u00A0필요는\u00A0없으며,\u00A0당일\u00A0발표를\u00A0담당하실\u00A0팀장\u00A0또는\u00A0팀원\u00A01명만\u00A0참석하시면\u00A0됩니다.\n- 발표\u00A0내용:\u00A0기획\u00A0의도,\u00A0결과물의\u00A0핵심\u00A0포인트,\u00A0팀\u00A0내\u00A0역할\u00A0분담,\u00A0최종\u00A0결과물\u00A0시연을\u00A010분\u00A0분량으로\u00A0요약하여\u00A0발표해\u00A0주시면\u00A0됩니다.\n- 발표\u00A0형식:\u00A0최종\u00A0결과물은\u00A0코디세이\u00A0플랫폼\u00A0내\u00A0제출한\u00A0깃허브(GitHub)\u00A0링크를\u00A0발표하는\u00A0내용으로\u00A0진행됩니다.\u00A0다만,\u00A0당일\u00A0발표시\u00A0깃허브\u00A0링크\u00A0외에도\u00A0팀\u00A0판단하에\u00A0효과적인\u00A0다른\u00A0형식(PPT, 웹 페이지 활용\u00A0등)을\u00A0**__자유롭게\u00A0준비__**하여\u00A0진행하셔도\u00A0무방합니다.\n\n### \uD83D\uDEA8 \uD83D\uDEA8 \uD83D\uDEA8 GitHub 자료 외 시연 자료나 발표자료 세팅이 필요하신 팀께서는 kic8542@dicia.or.kr로 [파이널프로젝트]_00조_oo자료로 **__11월 11일 14시까지__** 보내주셔요!!! \uD83D\uDEA8 \uD83D\uDEA8 \uD83D\uDEA8\n평가 전에 미리 세팅해 둘 예정입니다!!!!!!!! (당일 세팅하시는 것보다 미리 주시는 게 좋습니다.)\n\n✅ Final-Project 평가는 사전에 안내드린 슬롯 배치 신청에 따라 하단의 이미지를 참고해 주시면 됩니다. (디스코드 Final-Project 카테고리에 보이는 조가 본인의 해당 조입니다.)\n\n\uD83D\uDCDD <기타 안내사항>\n- 원활한 평가 진행을 위해 **__30분 정도__** 먼저 오셔서 대기해 주세요!\n- 평가 진행 시 지각 혹은 미참석 등으로 인해 평가 당일 일정이 조정될 수 있습니다.(필요 시 유선연락 드릴 예정)\n- 평가 진행 시, 운영측에서 준비해야 할 사항이 있다면 미리 말씀 주셔요!",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 2,
+          "users": [
+            {
+              "id": "281045803366219777",
+              "name": "six_myno",
+              "discriminator": "0000",
+              "nickname": "6민ho",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/281045803366219777/8c055ba5430844f99d23b8fdd6178630.png?size=512"
+            },
+            {
+              "id": "432524597980561419",
+              "name": "0sosomi0",
+              "discriminator": "0000",
+              "nickname": "N마리너_손용범",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDEA8",
+          "code": "rotating_light",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f6a8.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDCAF",
+          "code": "100",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4af.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDE80",
+          "code": "rocket",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f680.svg"
+        },
+        {
+          "id": "",
+          "name": "➡️",
+          "code": "arrow_right",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/27a1.svg"
+        },
+        {
+          "id": "",
+          "name": "✅",
+          "code": "white_check_mark",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDCDD",
+          "code": "pencil",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4dd.svg"
+        }
+      ]
+    },
+    {
+      "id": "1569246051326754856",
+      "type": "Default",
+      "timestamp": "2026-11-09T16:03:33.818+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [
+        {
+          "id": "1569246051037093979",
+          "url": "https://cdn.discordapp.com/attachments/1547845518481432606/1569246051037093979/OpenAI_Playground_2026-11-09_at_16.02.51.png?ex=6b130e85&is=6b11bd05&hm=f00ee7c99e9a9bbbdcfa39b4b64a63ad152ca23496dfa1a9067db9ce9d5272df&",
+          "fileName": "OpenAI_Playground_2026-11-09_at_16.02.51.png",
+          "fileSizeBytes": 1423906
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1569567772994834603",
+      "type": "Reply",
+      "timestamp": "2026-11-10T13:21:58.241+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "# 12(목) 13:00에 진행하는 참석자 확인 및 평가 안내는 __**평가위원 대상**__입니다!! 착오 없으시길 바래요!",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "432524597980561419",
+              "name": "0sosomi0",
+              "discriminator": "0000",
+              "nickname": "N마리너_손용범",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "reference": {
+        "type": "Default",
+        "messageId": "1569246051326754856",
+        "channelId": "1547845518481432606",
+        "guildId": "1483360220108292157"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1569574145791103028",
+      "type": "Reply",
+      "timestamp": "2026-11-10T13:47:17.634+09:00",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "## 추가로 평가에는 모든 팀원이 다 오지 않고, 평가 자체가 필수이기 때문에 이벤트나 전문가 특강 같은 행사처럼 **__별도 시간 부여는 없습니다..__** 양해 부탁드려요! \uD83D\uDE0A",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "432524597980561419",
+              "name": "0sosomi0",
+              "discriminator": "0000",
+              "nickname": "N마리너_손용범",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "reference": {
+        "type": "Default",
+        "messageId": "1569567772994834603",
+        "channelId": "1547845518481432606",
+        "guildId": "1483360220108292157"
+      },
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDE0A",
+          "code": "blush",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f60a.svg"
+        }
+      ]
+    },
+    {
+      "id": "1569942257623113899",
+      "type": "Default",
+      "timestamp": "2026-11-11T14:10:02.334+09:00",
+      "timestampEdited": "2026-11-11T14:10:23.651+09:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "# ✅  (리마인드) \n\n##  \uD83D\uDEA8 \uD83D\uDEA8 \uD83D\uDEA8 GitHub 자료 외 시연 자료나 발표자료 세팅이 필요하신 팀께서는 kic8542@dicia.or.kr로 [파이널프로젝트]_00조_oo자료로 11월 11일 **__16시까지__** 보내주셔요!!! \uD83D\uDEA8 \uD83D\uDEA8 \uD83D\uDEA8\n### 평가 전에 미리 세팅해 둘 예정입니다!!!!!!!! (당일 세팅하시는 것보다 미리 주시는 게 좋습니다.)",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "✅",
+          "code": "white_check_mark",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDEA8",
+          "code": "rotating_light",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f6a8.svg"
+        }
+      ]
+    },
+    {
+      "id": "1570746197302317149",
+      "type": "Reply",
+      "timestamp": "2026-11-13T19:24:36.49+09:00",
+      "timestampEdited": "2026-11-13T19:35:37.418+09:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@everyone\n\n# (공지) 파이널 프로젝트 발표자료 및 시연자료 제출\n\n## 안녕하세요 마리너 여러분! 먼저 2일간 진행되는 파이널 프로젝트 평가를 진행하시느라 고생 많으셨습니다! \uD83E\uDE87 \n\n관련하여 발표 자료(있으시면 시연 영상까지)를 제출하지 않은 조들이 있어 부득이하게 재요청드립니다.\n\n- 해당 팀: __**8, 15, 18, 19조**__\n- 추후 이노콘, 수료식 등 행사 등에서 **__수상자 진행을 위해 꼭 필요__**하니 제출 주세요!!\n- 제출기한 : 11. 16.(월) 12:00까지\n- 제출방법: kic8542@dicia.or.kr 혹은 디스코드 개인 DM\n\n> ### 다시 한번 진심으로 고생하셨다는 말씀 드립니다.\n\n주말 편히 쉬시고, 다음주부터 아직 3단계 필수 미션을 진행하지 않으신 분들은 꼭 진행해주세요!! 파이널 프로젝트를 통과해도 개인 미션이 통과가 안되면 수료가 되지 않습니다!! \n\n감사합니다. ❤️",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 4,
+          "users": [
+            {
+              "id": "440296603572764672",
+              "name": "chungkwan",
+              "discriminator": "0000",
+              "nickname": "lck",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+            },
+            {
+              "id": "1234419356805627958",
+              "name": "kims9006",
+              "discriminator": "0000",
+              "nickname": "N마리너_김상훈",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1234419356805627958/9798062bfc99f3da9724029bfe0f6656.png?size=512"
+            },
+            {
+              "id": "1514544714798334004",
+              "name": "2dion_off",
+              "discriminator": "0000",
+              "nickname": "이동인_2dion",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1514544714798334004/1a428339a0c8b9b2ae1cbe09304667c7.png?size=512"
+            },
+            {
+              "id": "1516609118495051920",
+              "name": "ryeongggg._.",
+              "discriminator": "0000",
+              "nickname": "루키마리너 1기_신의령",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1516609118495051920/8569adcbd36c70a7578c017bf5604ea5.png?size=512"
+            }
+          ]
+        },
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 3,
+          "users": [
+            {
+              "id": "403197170368512030",
+              "name": "siho03",
+              "discriminator": "0000",
+              "nickname": "시호",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/403197170368512030/08f357dace88a1e74e25b4abd93e59eb.png?size=512"
+            },
+            {
+              "id": "432524597980561419",
+              "name": "0sosomi0",
+              "discriminator": "0000",
+              "nickname": "N마리너_손용범",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+            },
+            {
+              "id": "1234419356805627958",
+              "name": "kims9006",
+              "discriminator": "0000",
+              "nickname": "N마리너_김상훈",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1234419356805627958/9798062bfc99f3da9724029bfe0f6656.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "reference": {
+        "type": "Default",
+        "messageId": "1569942257623113899",
+        "channelId": "1547845518481432606",
+        "guildId": "1483360220108292157"
+      },
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "❤️",
+          "code": "heart",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+        }
+      ]
+    },
+    {
+      "id": "1570747560422023209",
+      "type": "Reply",
+      "timestamp": "2026-11-13T19:30:01.483+09:00",
+      "timestampEdited": "2026-11-13T19:32:10.93+09:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "## 노파심에 말씀 드리면 제출한 GitHub 주소는 비공개 전환하시거나 삭제 등 하시면 안됩니다.. (AI 네이티브 수료일까지는)",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83E\uDEE1",
+            "code": "\uD83E\uDEE1",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1fae1.svg"
+          },
+          "count": 4,
+          "users": [
+            {
+              "id": "1234419356805627958",
+              "name": "kims9006",
+              "discriminator": "0000",
+              "nickname": "N마리너_김상훈",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1234419356805627958/9798062bfc99f3da9724029bfe0f6656.png?size=512"
+            },
+            {
+              "id": "1514544714798334004",
+              "name": "2dion_off",
+              "discriminator": "0000",
+              "nickname": "이동인_2dion",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1514544714798334004/1a428339a0c8b9b2ae1cbe09304667c7.png?size=512"
+            },
+            {
+              "id": "1514549196575998003",
+              "name": "soupie21c",
+              "discriminator": "0000",
+              "nickname": "N마리너_이수지",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1514549196575998003/ebfd19bcb92bddca2c0bbb58d7d86f2d.png?size=512"
+            },
+            {
+              "id": "1515876340664897582",
+              "name": "nmarineo_yunhyemin_06569",
+              "discriminator": "0000",
+              "nickname": "루키마리너 1기_윤혜민",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+            }
+          ]
+        },
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDCAF",
+            "code": "100",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4af.svg"
+          },
+          "count": 2,
+          "users": [
+            {
+              "id": "1234419356805627958",
+              "name": "kims9006",
+              "discriminator": "0000",
+              "nickname": "N마리너_김상훈",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1234419356805627958/9798062bfc99f3da9724029bfe0f6656.png?size=512"
+            },
+            {
+              "id": "1515876340664897582",
+              "name": "nmarineo_yunhyemin_06569",
+              "discriminator": "0000",
+              "nickname": "루키마리너 1기_윤혜민",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "reference": {
+        "type": "Default",
+        "messageId": "1570746197302317149",
+        "channelId": "1547845518481432606",
+        "guildId": "1483360220108292157"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1572428599137538128",
+      "type": "Default",
+      "timestamp": "2026-11-18T10:49:52.345+09:00",
+      "timestampEdited": "2026-11-18T10:50:17.874+09:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "## \uD83D\uDCCC [중요] 파이널 프로젝트 평가 결과 안내\n\n> 안녕하세요, 마리너 여러분! \uD83D\uDC4B @everyone\n> 파이널 프로젝트 평가 결과 및 향후 일정에 대해 안내드립니다.\n\n\uD83D\uDCCB 평가 결과 확인\n- 11월 12일~13일 평가를 진행한 팀은 현재 코디세이 플랫폼에서 결과를 확인하실 수 있습니다.\n\n☑️  평가 기준 및 재제출 안내\n- 평가 결과는 __**Pass 또는 Fail**__로 부여됩니다.\n- __**Fail을 받은 팀***__은 피드백 내용을 반영하여 __**11월 20일 오후 2시까지**__ 재제출해 주셔야 합니다.\n- 재제출 파일 확인 시 피드백이 충분히 반영되지 않은 경우 __**최종 Fail 처리**__되오니 유의해 주시기 바랍니다.\n\n\uD83C\uDFC6 우수팀 선정\n- 사전에 안내드린 대로, __**상위 3위 이내에 선정된 팀**__에는 개별 DM으로 별도 안내해 드릴 예정입니다.\n\n파이널 프로젝트를 진행하시느라 모두 정말 수고 많으셨습니다!\n그동안 열심히 달려오신 마리너 여러분께 감사드리며, **__수료식에서 뵙겠습니다! __**\uD83D\uDE0A",
+      "author": {
+        "id": "371311460967776268",
+        "name": "haseoni2483",
+        "discriminator": "0000",
+        "nickname": "CodysseyDJ_모코코",
+        "color": "#EBAAAA",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1559073939559555142",
+            "name": "2026 올인원 입학연수과정 교육생",
+            "color": "#EBAAAA",
+            "position": 21
+          },
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/371311460967776268/b4d0d998b7798129a06e2b929a0f426d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 6,
+          "users": [
+            {
+              "id": "275781576351285248",
+              "name": "w_seong_04",
+              "discriminator": "0000",
+              "nickname": "최우성",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+            },
+            {
+              "id": "432524597980561419",
+              "name": "0sosomi0",
+              "discriminator": "0000",
+              "nickname": "N마리너_손용범",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+            },
+            {
+              "id": "682491475803766942",
+              "name": "seominseog9059",
+              "discriminator": "0000",
+              "nickname": "Facilitator_서민석",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+            },
+            {
+              "id": "1234419356805627958",
+              "name": "kims9006",
+              "discriminator": "0000",
+              "nickname": "N마리너_김상훈",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1234419356805627958/9798062bfc99f3da9724029bfe0f6656.png?size=512"
+            },
+            {
+              "id": "1514544714798334004",
+              "name": "2dion_off",
+              "discriminator": "0000",
+              "nickname": "이동인_2dion",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1514544714798334004/1a428339a0c8b9b2ae1cbe09304667c7.png?size=512"
+            },
+            {
+              "id": "1515876340664897582",
+              "name": "nmarineo_yunhyemin_06569",
+              "discriminator": "0000",
+              "nickname": "루키마리너 1기_윤혜민",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+            }
+          ]
+        },
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1514814160158986303",
+              "name": "nmarineo_iyeongae",
+              "discriminator": "0000",
+              "nickname": "N마리너_이영애",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/2.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCCC",
+          "code": "pushpin",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4cc.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDC4B",
+          "code": "wave",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44b.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDCCB",
+          "code": "clipboard",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4cb.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDE0A",
+          "code": "blush",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f60a.svg"
+        }
+      ]
+    },
+    {
+      "id": "1577117177289379902",
+      "type": "Default",
+      "timestamp": "2026-12-01T09:20:36.486+09:00",
+      "timestampEdited": "2026-12-02T09:06:19.198+09:00",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "## \uD83D\uDCE2 AI 네이티브 파이널 프로젝트 디스코드 카테고리 삭제 안내\n\nAI 네이티브 과정 교육생 여러분, 안녕하세요!\n\n파이널 프로젝트 진행을 위해 사용했던 디스코드 카테고리를 **12월 4일(금) 16:00**에 삭제할 예정입니다.\n\n**카테고리 삭제 후에는 기존에 공유된 자료 및 대화 내역 등을 확인하기 어려울 수 있으니, 필요한 자료가 있으신 교육생 여러분께서는 삭제 전 미리 백업 및 저장해 주시기 바랍니다.**\n\n감사합니다!",
+      "author": {
+        "id": "743094633399058484",
+        "name": "hyohi9031",
+        "discriminator": "0000",
+        "nickname": "CodesseyDJ_타마마",
+        "color": "#2ECC71",
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1504733102138986567",
+            "name": "코디세이 운영진",
+            "color": "#2ECC71",
+            "position": 19
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/743094633399058484/6b285abef5a87d82b7509380545a4e9d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 4,
+          "users": [
+            {
+              "id": "432524597980561419",
+              "name": "0sosomi0",
+              "discriminator": "0000",
+              "nickname": "N마리너_손용범",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+            },
+            {
+              "id": "1514544714798334004",
+              "name": "2dion_off",
+              "discriminator": "0000",
+              "nickname": "이동인_2dion",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1514544714798334004/1a428339a0c8b9b2ae1cbe09304667c7.png?size=512"
+            },
+            {
+              "id": "1514568393204695113",
+              "name": "lisa_p__",
+              "discriminator": "0000",
+              "nickname": "N마리너_박연수",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1514568393204695113/5e6bdd5d62e15216d59b98271e527c22.png?size=512"
+            },
+            {
+              "id": "1514811201832620067",
+              "name": "gyfud5216_67418",
+              "discriminator": "0000",
+              "nickname": "N마리너_박효령",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        }
+      ]
+    }
+  ],
+  "messageCount": 32
+}

@@ -1,0 +1,7 @@
+streamlit
+google-genai
+python-dotenv
+pypdf
+python-docx
+python-pptx
+discord.py
