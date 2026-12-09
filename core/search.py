@@ -1,11 +1,15 @@
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
+import json
 from pathlib import Path
 import re
 from typing import Any
 
 from .loaders import load_knowledge_chunks
 from .rules import *
+
+
+CLEANED_QA_FILE = Path(__file__).resolve().parent.parent / "data" / "qa" / "qa_cleaned.json"
 
 
 @dataclass
@@ -18,6 +22,52 @@ class QueryAnswer:
 
 
 AnswerResult = QueryAnswer
+
+
+def _normalize_cleaned_track(raw_track: Any) -> str:
+    val = str(raw_track or "").strip().lower()
+    if val in ("native", "네이티브", "ai 네이티브"):
+        return "native"
+    if val in ("allinone", "all-in-one", "올인원", "ai 올인원"):
+        return "allinone"
+    return "common"
+
+
+def load_cleaned_qa_records(qa_file: Path = CLEANED_QA_FILE) -> list[dict[str, Any]]:
+    """Load qa_cleaned.json items and adapt them to the search_chunks record schema."""
+    if not qa_file.exists():
+        return []
+    with qa_file.open("r", encoding="utf-8") as f:
+        items = json.load(f)
+    if not isinstance(items, list):
+        return []
+
+    records: list[dict[str, Any]] = []
+    for idx, item in enumerate(items):
+        if not isinstance(item, dict):
+            continue
+        track_norm = _normalize_cleaned_track(item.get("track"))
+        topic = str(item.get("topic") or "문의사항 Q&A").strip()
+        question = str(item.get("question") or "").strip()
+        answer = str(item.get("answer") or "").strip()
+        keywords = item.get("keywords") or []
+        if isinstance(keywords, list):
+            kw_text = " ".join(str(k).strip() for k in keywords if str(k).strip())
+        else:
+            kw_text = str(keywords).strip()
+
+        content_lines = [part for part in (question, answer, kw_text) if part]
+        records.append(
+            {
+                "id": item.get("id", f"qa_cleaned_{idx}"),
+                "source": f"qa_cleaned.json · {topic}",
+                "content": "\n".join(content_lines),
+                "track": track_norm,
+                "doc_date": str(item.get("updated_at") or ""),
+                "recency_bonus": 15,
+            }
+        )
+    return records
 
 
 def resolve_track(query: str, context: dict[str, str] | None = None) -> str | None:
@@ -1013,11 +1063,15 @@ def answer_query(
     context: dict[str, str] | None = None,
 ) -> QueryAnswer:
     active_rules = rules if rules is not None else load_current_rules(RULES_FILE)
-    active_records = (
-        records
-        if records is not None
-        else load_knowledge_chunks(data_dir, refresh_token, tier="primary")
-    )
+    if records is not None:
+        active_records = records
+    else:
+        cleaned_records = load_cleaned_qa_records()
+        active_records = (
+            cleaned_records
+            if cleaned_records
+            else load_knowledge_chunks(data_dir, refresh_token, tier="primary")
+        )
     resolved_track = resolve_track(query, context=context)
 
     base_keywords = extract_keywords(query)
