@@ -1,15 +1,95 @@
 from dataclasses import dataclass, field
+from datetime import date, datetime
 from difflib import SequenceMatcher
 import json
 from pathlib import Path
 import re
-from typing import Any
+from typing import Any, Dict, Iterable, List, Optional, Union
 
 from .loaders import load_knowledge_chunks
 from .rules import *
 
 
 CLEANED_QA_FILE = Path(__file__).resolve().parent.parent / "data" / "qa" / "qa_cleaned.json"
+
+DEFAULT_EXPIRED_PREFIX = "[지난 기준]"
+EXISTING_STATUS_PREFIXES = (
+    "[지난 기준]",
+    "[지난 일정]",
+    "[입학연수 당시 기준]",
+    "[제출 기한 경과 안내]",
+    "[기준일 안내]",
+)
+
+
+def _normalize_ref_date(as_of: Optional[Union[date, datetime, str]] = None) -> str:
+    """기준일을 YYYY-MM-DD 문자열로 정규화합니다."""
+    if as_of is None:
+        return date.today().isoformat()
+    if isinstance(as_of, datetime):
+        return as_of.date().isoformat()
+    if isinstance(as_of, date):
+        return as_of.isoformat()
+    if isinstance(as_of, str):
+        text = as_of.strip()
+        return text[:10] if len(text) >= 10 else text
+    return date.today().isoformat()
+
+
+def _normalize_valid_through(valid_through: Any) -> Optional[str]:
+    """valid_through 필드를 YYYY-MM-DD 문자열로 정규화합니다."""
+    if not valid_through:
+        return None
+    if isinstance(valid_through, datetime):
+        return valid_through.date().isoformat()
+    if isinstance(valid_through, date):
+        return valid_through.isoformat()
+    if isinstance(valid_through, str):
+        text = valid_through.strip()
+        return text[:10] if len(text) >= 10 else text
+    return None
+
+
+def apply_valid_through_prefix(
+    item: Dict[str, Any],
+    as_of: Optional[Union[date, datetime, str]] = None,
+    prefix: str = DEFAULT_EXPIRED_PREFIX,
+) -> Dict[str, Any]:
+    """
+    항목에 valid_through가 있고 기준일(as_of 또는 오늘)이 valid_through를 지났으면
+    answer 앞에 만료 접두사([지난 기준])를 한 번만 붙인 새 딕셔너리를 반환합니다.
+    """
+    valid_through_str = _normalize_valid_through(item.get("valid_through"))
+    answer = item.get("answer")
+
+    if not valid_through_str or not isinstance(answer, str):
+        return item
+
+    ref_date_str = _normalize_ref_date(as_of)
+    if ref_date_str <= valid_through_str:
+        return item
+
+    stripped_answer = answer.lstrip()
+    if stripped_answer.startswith(EXISTING_STATUS_PREFIXES):
+        return item
+
+    clean_prefix = prefix.strip()
+    updated = dict(item)
+    updated["answer"] = f"{clean_prefix} {stripped_answer}" if stripped_answer else clean_prefix
+    return updated
+
+
+def apply_valid_through_to_items(
+    items: Iterable[Dict[str, Any]],
+    as_of: Optional[Union[date, datetime, str]] = None,
+    prefix: str = DEFAULT_EXPIRED_PREFIX,
+) -> List[Dict[str, Any]]:
+    """검색·반환 직전의 Q&A 항목 리스트 전체에 만료 접두사 로직을 적용합니다."""
+    return [
+        apply_valid_through_prefix(item, as_of=as_of, prefix=prefix)
+        for item in items
+    ]
+
 
 CORE_FILTER_STOPWORDS = {
     "기준",
@@ -96,10 +176,13 @@ def load_cleaned_qa_records(qa_file: Path = CLEANED_QA_FILE) -> list[dict[str, A
             {
                 "id": item.get("id", f"qa_cleaned_{idx}"),
                 "source": f"qa_cleaned.json · {topic}",
+                "topic": topic,
+                "question": question,
                 "content": "\n".join(content_lines),
                 "keywords": kw_list,
                 "track": track_norm,
                 "doc_date": str(item.get("updated_at") or ""),
+                "valid_through": str(item.get("valid_through") or "").strip() or None,
                 "recency_bonus": 40,
                 "is_cleaned_qa": True,
             }
@@ -203,6 +286,32 @@ def _is_comparison_query(query: str) -> bool:
     return any(k in q for k in ("비교", "차이", "동시수강", "둘 다", "각각"))
 
 
+def _is_wifi_query(query: str) -> bool:
+    q = (query or "").lower()
+    return any(
+        term in q
+        for term in ("와이파이", "wi-fi", "wifi", "ssid", "공유기", "인터넷", "네트워크")
+    )
+
+
+def _is_coffee_machine_query(query: str) -> bool:
+    return "커피머신" in (query or "").lower()
+
+
+def _is_access_relevant_sentence(query: str, sentence: str) -> bool:
+    if _is_access_criteria_sentence(sentence):
+        return True
+    return "소명" in (query or "").lower() and "소명" in (sentence or "").lower()
+
+
+def _is_broad_somoim_query(query: str) -> bool:
+    q = (query or "").lower()
+    return "소모임" in q and not any(
+        term in q
+        for term in ("네이티브", "올인원", "제출", "기한", "팀장", "정산", "활동일지")
+    )
+
+
 def extract_keywords(query: str) -> list[str]:
     words = [w.lower() for w in re.findall(r"[가-힣a-zA-Z0-9_-]+", query)]
     filtered = [w for w in words if len(w) > 1]
@@ -247,7 +356,38 @@ def search_chunks(
     requested_peer_course = _peer_review_course(query) or (
         resolved_track if resolved_track in ("native", "allinone") and not comparison_q else None
     )
-    is_wifi_q = any(k in query.lower() for k in QUERY_TERMS["wifi"])
+    is_wifi_q = _is_wifi_query(query)
+
+    if core_terms:
+        exact_cleaned_matches = []
+        for rec in records:
+            if not rec.get("is_cleaned_qa"):
+                continue
+            direct_text = " ".join(
+                [
+                    str(rec.get("question", "")),
+                    str(rec.get("topic", "")),
+                    " ".join(str(k) for k in (rec.get("keywords") or [])),
+                ]
+            ).lower()
+            if any(term in direct_text for term in core_terms):
+                exact_cleaned_matches.append(rec)
+        if exact_cleaned_matches:
+            if "소모임" in query.lower():
+                extra_somoim_admission = [
+                    rec
+                    for rec in records
+                    if rec not in exact_cleaned_matches
+                    and "소모임" in _record_searchable_text(rec)
+                    and (
+                        "입학연수과정" in _record_searchable_text(rec)
+                        or "입학연수" in _record_searchable_text(rec)
+                    )
+                ]
+                records = exact_cleaned_matches + extra_somoim_admission
+            else:
+                records = exact_cleaned_matches
+
     scored: list[tuple[int, dict, list[str]]] = []
 
     has_direct_core_match = any(
@@ -375,9 +515,27 @@ def unpack_table_like_lines(line: str) -> list[str]:
     ).strip()
     s = re.sub(r"([.!?다요함음됨임])\d+(?=\s|$)", r"\1", s)
 
+    numbered_parts = re.split(r"\s*(?=\d{1,2}\)\s)", s)
+    if len(numbered_parts) > 1:
+        return [
+            sentence
+            for part in numbered_parts
+            if part.strip()
+            for sentence in split_text_at_sentence_boundaries(part.strip())
+        ]
+
+    eligibility_parts = re.split(r"\s*(?=[①②③④⑤] )", s)
+    if len(eligibility_parts) > 1:
+        return [
+            sentence
+            for part in eligibility_parts
+            if part.strip()
+            for sentence in split_text_at_sentence_boundaries(part.strip())
+        ]
+
     if ("출입시간" in s and "지급액" in s) or (s.count("만 원") >= 2) or ("0원" in s and "만 원" in s):
         parts = re.split(
-            r"\s+(?=(?:월\s*)?\d+만\s*원(?:\s*\([^)]*\))?|0원\s*(?:\([^)]*\))?)", s
+            r"\s+(?=(?:월\s*)?\d+만\s*원(?:\s*\([^)]*\))?|0원(?:\s*\([^)]*\))?)", s
         )
         cleaned_parts = [p.strip(" ·-") for p in parts if p.strip(" ·-")]
         if len(cleaned_parts) > 1:
@@ -391,6 +549,10 @@ def unpack_table_like_lines(line: str) -> list[str]:
 
 
 def has_criteria_or_number(text: str, query: str = "") -> bool:
+    if _is_coffee_machine_query(query) and _matches_any(
+        text, [r"물받이|커피캡슐|캡슐.*(?:투입|펴|접혀)|직접\s*비우지"]
+    ):
+        return True
     if _is_completion_issuance_query(query):
         return (
             any(term in text for term in ("수료증", "증명서"))
@@ -428,7 +590,6 @@ def has_criteria_or_number(text: str, query: str = "") -> bool:
             ]
         )
         return has_completion_cue
-
     has_num = bool(
         re.search(r"\d+\s*(?:시간|회|번|일|개월|주|만\s*원|원|%|점|명|시|분|층|월)", text)
     )
@@ -479,6 +640,7 @@ def has_criteria_or_number(text: str, query: str = "") -> bool:
 
 def _is_truncated_fragment(text: str) -> bool:
     s = text.strip()
+    balanced_text = re.sub(r"(?<!\w)\d{1,3}[.)]\s*", "", s)
     if re.match(r"^(?:\.{2,}|…+|[,;:|])\s*", s):
         return True
     if re.search(
@@ -488,7 +650,11 @@ def _is_truncated_fragment(text: str) -> bool:
         return True
     if s.endswith(":"):
         return True
-    if s.count(")") > s.count("(") or s.count("]") > s.count("[") or s.count("}") > s.count("{"):
+    if (
+        balanced_text.count(")") > balanced_text.count("(")
+        or balanced_text.count("]") > balanced_text.count("[")
+        or balanced_text.count("}") > balanced_text.count("{")
+    ):
         return True
     if re.match(r"^(?:[)\]}]|[,，;；:：])", s):
         return True
@@ -562,14 +728,15 @@ def is_summary_noise_line(
             return True
         if _matches_any(s, FILTER_RULES["completion"]["off_topic_patterns"]):
             return True
-        if not any(k in s for k in FILTER_RULES["completion"]["context_terms"]):
+        completion_context = f"{source_name} {s}"
+        if not any(k in completion_context for k in FILTER_RULES["completion"]["context_terms"]):
             return True
     q = query.lower()
     if _is_parking_query(query):
         is_weekly_noise = _matches_any(s, FILTER_RULES["parking"]["weekly_context_patterns"])
         if is_weekly_noise and not _matches_any(s, FILTER_RULES["parking"]["vehicle_context_patterns"]):
             return True
-    if any(k in q for k in QUERY_TERMS["wifi"]):
+    if _is_wifi_query(query):
         wifi_rules = (rules or {}).get("wifi", {})
         if _matches_any(s, FILTER_RULES["wifi"]["excluded_patterns"]):
             return True
@@ -579,7 +746,7 @@ def is_summary_noise_line(
             return True
     if _is_access_query(query):
         access_rules = (rules or {}).get("access", {})
-        is_access_criteria = _is_access_criteria_sentence(s)
+        is_access_criteria = _is_access_relevant_sentence(query, s)
         if _matches_any(s, FILTER_RULES["booking_off_topic_patterns"]):
             return True
         if _matches_any(s, FILTER_RULES["access"]["off_topic_patterns"]) and not is_access_criteria:
@@ -615,6 +782,13 @@ def is_clean_summary_line(
         return False
     if s.endswith(",") and len(s) < 35:
         return False
+    if (
+        _is_completion_issuance_query(query)
+        and "수료증" in source_name
+        and _matches_any(s, [r"수령|보관|기한"])
+        and _matches_any(s, [r"20\d{2}년|20\d{2}[-./]\d{1,2}[-./]\d{1,2}"])
+    ):
+        return True
     return has_criteria_or_number(s, query=query)
 
 
@@ -642,7 +816,7 @@ def classify_topic(line: str, query: str = "", rules: dict[str, Any] | None = No
     if is_parking_query and vehicle_parking:
         return "교육장 이용 · 주차 안내"
 
-    is_wifi_query = any(k in q for k in QUERY_TERMS["wifi"])
+    is_wifi_query = _is_wifi_query(query)
     wifi_context = _matches_any(text, FILTER_RULES["wifi"]["context_patterns"])
     current_wifi_noise = (rules or {}).get("wifi", {}).get("irrelevant_noise", [])
     if (
@@ -653,14 +827,14 @@ def classify_topic(line: str, query: str = "", rules: dict[str, Any] | None = No
     ):
         return "교육장 이용 · 와이파이 안내"
 
-    if _is_access_criteria_sentence(text):
+    if _is_access_relevant_sentence(query, text):
         return "교육장 이용 · 출입/이전 안내"
 
     if _is_access_query(query):
         current_access_noise = (rules or {}).get("access", {})
         if _matches_any(text, FILTER_RULES["booking_off_topic_patterns"]):
             return "기타 관련 기준"
-        is_access_criteria = _is_access_criteria_sentence(text)
+        is_access_criteria = _is_access_relevant_sentence(query, text)
         if _matches_any(text, FILTER_RULES["access"]["off_topic_patterns"]) and not is_access_criteria:
             return "기타 관련 기준"
         if _matches_any(text, current_access_noise.get("off_topic_patterns", [])) and not is_access_criteria:
@@ -713,7 +887,7 @@ def format_line_with_rules(
 ) -> tuple[str, bool, bool]:
     q = query.strip().lower()
     is_parking_q = _is_parking_query(query)
-    is_wifi_q = any(k in q for k in QUERY_TERMS["wifi"])
+    is_wifi_q = _is_wifi_query(query)
     is_access_q = _is_access_query(query)
 
     parking_cfg = rules.get("parking", {})
@@ -727,7 +901,7 @@ def format_line_with_rules(
     if (
         is_access_q
         and _matches_any(line, access_cfg.get("off_topic_patterns", []))
-        and not _is_access_criteria_sentence(line)
+        and not _is_access_relevant_sentence(query, line)
     ):
         return line, False, True
     if is_access_q and _matches_any(line, access_cfg.get("irrelevant_noise", [])):
@@ -792,6 +966,10 @@ def line_priority(
     ]
     phrase_hits = sum(phrase in normalized_line for phrase in query_phrases)
     score += phrase_hits * 25
+    core_term_hits = sum(
+        term in normalized_line for term in _extract_required_core_terms(query)
+    )
+    score += core_term_hits * 50
     if not is_struck:
         score += 12
     else:
@@ -819,10 +997,18 @@ def line_priority(
         score += 3
     if any(t in line.lower() for t in terms):
         score += 2
-    if "소모임" in query.lower() and re.search(
-        r"12월|2만\s*원|만\s*원|올인원|입학연수과정|본과정", line
+    if _is_broad_somoim_query(query) and ("입학연수과정" in line or "입학연수" in line):
+        score += 120
+    elif _is_broad_somoim_query(query) and re.search(
+        r"12월|2만\s*원|만\s*원|올인원|입학연수|입학연수과정|본과정", line
     ):
-        score += 35
+        score += 45
+    if "소명" in query and ("10일" in line or "소명" in line):
+        score += 120
+    if "한시 조정" in query and ("한시 조정" in line or "한시 적용" in line):
+        score += 180
+    if "본과정" in query.lower() and re.search(r"12월\s*9일|시작|개강|도구학습", line):
+        score += 40
     if any(k in query.lower() for k in ["수료", "수료기준", "수료요건"]):
         if any(
             k in line
@@ -859,7 +1045,7 @@ def group_key_sentences(
     resolved_track = resolve_track(query, context=context)
     comparison_q = _is_comparison_query(query)
     is_parking_q = _is_parking_query(query)
-    is_wifi_q = any(k in q for k in QUERY_TERMS["wifi"])
+    is_wifi_q = _is_wifi_query(query)
     is_access_q = _is_access_query(query)
     is_completion_q = any(k in q for k in QUERY_TERMS["completion"])
     is_peer_review_q = _is_peer_review_query(query)
@@ -885,14 +1071,11 @@ def group_key_sentences(
         return (
             re.sub(r"\s+", " ", re.sub(r"[^가-힣a-zA-Z0-9\s]", " ", text)).strip().lower()
         )
-
     def is_duplicate_sentence(topic: str, normalized: str) -> bool:
         if not normalized:
             return True
         candidates = set(seen_normalized.get(topic, set()))
-        if _matches_any(query.lower(), [r"멘토링|멘토|퍼실리테이터"]) or any(
-            term in query.lower() for term in QUERY_TERMS["wifi"]
-        ):
+        if _matches_any(query.lower(), [r"멘토링|멘토|퍼실리테이터"]) or _is_wifi_query(query):
             candidates.update(
                 existing for values in seen_normalized.values() for existing in values
             )
@@ -965,10 +1148,15 @@ def group_key_sentences(
                     str(peer_review_cfg["allinone_notice"]).strip(),
                 )
 
-    # A specific scholarship hit should not hide the shared attendance rule
-    # or the applicable course's peer-review threshold. These are configured
-    # summary facts, so include them even when the search found detailed rows.
-    if is_scholarship_q and not is_peer_review_q:
+    is_specific_scholarship_q = _matches_any(
+        query.lower(),
+        [
+            r"한시\s*조정",
+            r"\d{1,2}\s*월\s*장학금\s*(?:마감|지급|조정)",
+            r"일용직|단시간|고용보험|근로자격",
+        ],
+    )
+    if is_scholarship_q and not is_peer_review_q and not is_specific_scholarship_q:
         if scholarship_cfg.get("common_attendance_notice"):
             add_entry(
                 "장학금 · 공통 출석 기준",
@@ -1026,6 +1214,8 @@ def group_key_sentences(
         direct_context_terms = set(FILTER_RULES["access"]["direct_context_terms"])
     elif is_completion_q:
         direct_context_terms = set(FILTER_RULES["completion"]["direct_context_terms"])
+        if _is_completion_issuance_query(query):
+            direct_context_terms.update({"수령", "기한", "보관", "방문"})
     elif is_parking_q:
         direct_context_terms = set(FILTER_RULES["parking"]["direct_context_terms"])
     elif is_wifi_q:
@@ -1043,9 +1233,23 @@ def group_key_sentences(
             "신청",
             "모집",
             "입학연수",
+            "입학연수과정",
             "본과정",
             "팀장",
             "제출",
+        }
+    elif _is_coffee_machine_query(query):
+        direct_context_terms = {"커피머신", "물받이", "커피캡슐", "캡슐", "투입", "추출"}
+    elif "본과정" in q:
+        direct_context_terms = set(search_terms) | {
+            "본과정",
+            "12월",
+            "9일",
+            "개강",
+            "시작",
+            "일정",
+            "단계",
+            "도구학습",
         }
     elif any(term in kw for term in QUERY_TERMS["scholarship"] for kw in base_keywords):
         direct_context_terms = set(search_terms) | set(
@@ -1074,11 +1278,24 @@ def group_key_sentences(
             cleaned_line = re.sub(r"\s*\([^()]*수정일[^()]*\)", "", cleaned_line)
             for piece in unpack_table_like_lines(cleaned_line):
                 piece = re.sub(r"\*\*|##|~~", "", piece).strip()
+                if rec.get("valid_through"):
+                    preview = apply_valid_through_prefix({**rec, "answer": piece})
+                    piece = str(preview.get("answer") or piece)
+                is_somoim_admission_line = (
+                    "소모임" in q
+                    and ("입학연수과정" in piece or "입학연수" in piece)
+                    and not _is_truncated_fragment(piece)
+                    and len(piece) >= 8
+                )
+                is_scholarship_eligibility_line = (
+                    _matches_any(query.lower(), [r"일용직|단시간|고용보험|근로자격"])
+                    and _matches_any(piece, [r"일용근로|단시간근로|소정근로시간|근로일수"])
+                )
                 if not is_clean_summary_line(
                     piece, query=query, source_name=source_name, rules=rules
-                ):
+                ) and not is_somoim_admission_line and not is_scholarship_eligibility_line:
                     continue
-                if not _topic_axis_is_relevant(query, piece):
+                if not _topic_axis_is_relevant(query, piece) and not is_somoim_admission_line and not is_scholarship_eligibility_line:
                     continue
 
                 piece_lower = piece.lower()
@@ -1174,9 +1391,14 @@ def group_key_sentences(
                 prio = line_priority(piece, search_terms, rec, is_struck, query=query)
                 add_entry(topic, prio, formatted_piece)
 
+    prioritized_topics = sorted(
+        grouped.items(),
+        key=lambda item: max((priority for priority, _ in item[1]), default=0),
+        reverse=True,
+    )
     raw_grouped = {
         topic: [text for _, text in sorted(entries, key=lambda pair: pair[0], reverse=True)]
-        for topic, entries in grouped.items()
+        for topic, entries in prioritized_topics
     }
     limited = enforce_summary_limits(raw_grouped, rules.get("summary_policy"))
 
@@ -1259,10 +1481,6 @@ def answer_query(
         context=context,
     )
 
-    # A cleaned-QA row can score on a generic word (for example, "비밀번호")
-    # and then have every line removed by the topic filters. In that case the
-    # knowledge-base fallback is still needed; a non-empty raw result list does
-    # not mean we found a usable answer.
     if not grouped and records is None and allow_fallback and data_dir.exists():
         fallback_records = load_knowledge_chunks(data_dir, refresh_token, tier="fallback")
         if fallback_records:

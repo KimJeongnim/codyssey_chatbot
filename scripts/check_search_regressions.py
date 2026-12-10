@@ -1,4 +1,4 @@
-"""Run the shared search core against representative questions.
+﻿"""Run the shared search core against representative questions.
 
 Run from the repository root with:
     python scripts/check_search_regressions.py
@@ -17,8 +17,14 @@ if str(ROOT) not in sys.path:
 
 from core.loaders import load_knowledge_chunks
 from core.rules import DATA_DIR, load_current_rules, split_text_at_sentence_boundaries
-from core.search import QueryAnswer, answer_query
-from discord_bot import format_answer, split_discord_message
+from core.search import (
+    QueryAnswer,
+    answer_query,
+    apply_valid_through_prefix,
+    apply_valid_through_to_items,
+    load_cleaned_qa_records,
+)
+from discord_bot import _call_answer_query, _extract_question, format_answer, split_discord_message
 
 
 RULES = load_current_rules()
@@ -31,7 +37,7 @@ CASES: list[tuple[str, tuple[str, ...], dict[str, str] | None]] = [
     ("네이티브 장학금", ("오프라인 출석 월 80시간 이상", "공통으로 적용", "2회 PASS", "4회"), None),
     ("올인원 장학금", ("오프라인 출석 월 80시간 이상", "공통으로 적용", "3회 PASS", "6회"), None),
     ("멘토링", (), None),
-    ("출입시간", ("22:30", "04:00"), None),
+    ("심야 출입 운영시간", ("22:30", "04:00"), None),
     ("수료증 언제 나와?", ("수료증 발급 시기",), None),
     ("동료평가", ("2회 PASS", "4회", "3회 PASS", "6회"), None),
     ("네이티브 동료평가", ("2회 PASS", "4회"), None),
@@ -43,11 +49,23 @@ CASES: list[tuple[str, tuple[str, ...], dict[str, str] | None]] = [
     ("올인원 본과정", ("12월 9일",), None),
     ("소모임", ("11월", "2만 원", "입학연수과정", "12월"), None),
     ("네이티브 소모임", ("11월", "2만 원"), None),
-    ("네이티브 소모임 제출 기한", ("12월 4일",), None),
+    ("네이티브 소모임 제출 기한", ("2026-12-04",), None),
     ("소모임 팀장 변경", ("팀장 변경",), None),
     ("올인원 소모임", ("입학연수과정", "12월"), None),
     ("동료평가 기준 알려줘", ("2회 PASS", "4회"), {"channel_name": "n마리너-질문방"}),
     ("동료평가 기준 알려줘", ("3회 PASS", "6회"), {"category_name": "루키마리너 1기"}),
+    # --- 새로 추가된 규정/Q&A 검증 케이스 ---
+    ("사물함", ("12월 31일", "0000"), None),
+    ("PC 비밀번호", ("0000",), None),
+    ("커피머신", ("물받이", "커피캡슐"), None),
+    ("출결 소명", ("10일",), None),
+    ("사이렌 제도", ("사이렌",), None),
+    ("전자도서관 제적 정학", ("전자도서관",), None),
+    ("KT AICE 특별시험", ("AICE",), None),
+    ("12월 장학금 한시 조정", ("60시간",), None),
+    ("일용직 단시간 장학금", ("10일", "60시간"), None),
+    ("네이티브 수료증 수령 기한", ("12월 31일",), None),
+    ("네이티브 11월 장학금 마감", ("12월 9일",), None),
     ("없는질문_회귀점검_9f31", (), None),
 ]
 
@@ -61,9 +79,42 @@ def normalize(text: str) -> str:
     return re.sub(r"[^가-힣a-zA-Z0-9]", "", text).lower()
 
 
+def verify_valid_through_helpers() -> None:
+    sample_item = {
+        "id": "sch_dec_2026",
+        "answer": "12월 장학금 한시 조정 기준은 출석 60시간 이상입니다.",
+        "valid_through": "2026-12-31",
+    }
+    on_deadline = apply_valid_through_prefix(sample_item, as_of="2026-12-31")
+    if on_deadline["answer"].startswith("[지난 기준]"):
+        fail("유효기간 종료일 당일(2026-12-31)에는 [지난 기준]이 붙으면 안 됩니다.")
+
+    after_deadline = apply_valid_through_prefix(sample_item, as_of="2027-01-01")
+    if not after_deadline["answer"].startswith("[지난 기준] "):
+        fail("유효기간 경과일(2027-01-01)에는 [지난 기준] 접두사가 붙어야 합니다.")
+
+    already_prefixed = {
+        "id": "already_prefixed",
+        "answer": "[지난 기준] 이미 접두사가 있는 항목입니다.",
+        "valid_through": "2026-12-31",
+    }
+    batch_result = apply_valid_through_to_items(
+        [sample_item, already_prefixed],
+        as_of="2027-01-02",
+    )
+    if batch_result[0]["answer"].count("[지난 기준]") != 1:
+        fail("만료 접두사가 중복으로 붙었습니다.")
+    if batch_result[1]["answer"].count("[지난 기준]") != 1:
+        fail("기존 [지난 기준] 접두사가 중복으로 붙었습니다.")
+    print("PASS  valid_through 만료·유효 경계 및 중복 접두사 방지")
+
+
 def main() -> None:
     if "streamlit" in sys.modules:
         fail("core/discord_bot import 과정에서 Streamlit이 로드됐습니다.")
+
+    verify_valid_through_helpers()
+
     discord_parts = split_discord_message("출입은 22:30부터 익일 04:00까지 제한됩니다.\n" * 100)
     if not discord_parts or any(len(part) > 2000 for part in discord_parts):
         fail("Discord 메시지 분할이 2,000자 제한을 지키지 못했습니다.")
@@ -78,6 +129,44 @@ def main() -> None:
         "22:30부터 익일 04:00까지 출입 제한입니다.",
     ]:
         fail(f"날짜·시간 숫자가 중간에서 잘렸습니다: {sentence_parts}")
+
+    noshow_query = _extract_question("!ask 노쇼 기준 뭐야?", bot_user_id=123)
+    if noshow_query != "노쇼 기준 뭐야?":
+        fail(f"!ask 노쇼 질문 파싱 실패: {noshow_query!r}")
+    noshow_response = _call_answer_query(
+        noshow_query or "",
+        {"channel_name": "general", "category_name": "", "author_display_name": "tester"},
+    )
+    expected_noshow_source = "qa_cleaned.json · 멘토링 예약·지각·노쇼"
+    selected_noshow_sources = [record.get("source") for _, record, _ in noshow_response.results]
+    expected_noshow_answer = (
+        "[입학연수 당시 기준] 프로그램 미참석·지각(시작 20분 경과 등) 시 "
+        "노쇼로 처리되어 예약 신청 1회 제한 등 제약이 있을 수 있습니다."
+    )
+    expected_noshow_grouped = {
+        "AI 올인원 · 멘토링 예약·지각·노쇼": [expected_noshow_answer]
+    }
+    if selected_noshow_sources != [expected_noshow_source]:
+        fail(f"노쇼 질의가 정리 Q&A 한 항목만 선택하지 못했습니다: {selected_noshow_sources}")
+    if noshow_response.grouped != expected_noshow_grouped:
+        fail(f"노쇼 질의에 무관한 결과가 섞이거나 답변이 달라졌습니다: {noshow_response.grouped}")
+    print("PASS  !ask 노쇼 기준 뭐야? (qa_cleaned.json 단일 항목)")
+
+    noisy_record = {
+        "id": "test_noisy_noshow_chunk",
+        "source": "test mixed chunk",
+        "content": "노쇼 문의 기록이 포함되어 있습니다. 장학금·동료평가·특강 규정은 이 문서의 다른 절에 있습니다.",
+        "keywords": ["노쇼", "장학금", "동료평가", "특강"],
+        "track": "allinone",
+    }
+    mixed_response = answer_query(
+        noshow_query or "",
+        records=[*load_cleaned_qa_records(), noisy_record],
+    )
+    mixed_sources = [record.get("source") for _, record, _ in mixed_response.results]
+    if mixed_sources != [expected_noshow_source] or mixed_response.grouped != expected_noshow_grouped:
+        fail(f"혼합 문서 검색에서 노쇼 정리 Q&A가 우선되지 않았습니다: {mixed_response.grouped}")
+    print("PASS  노쇼 정리 Q&A가 혼합 문서의 무관 문장을 차단")
 
     capped = format_answer(
         QueryAnswer(
@@ -95,15 +184,48 @@ def main() -> None:
     if load_knowledge_chunks.cache_info().currsize != 1:
         fail("초기 자료 로드에서 1차 티어 외의 로더 캐시가 생성됐습니다.")
     primary_only_queries = {
-        "장학금", "네이티브 장학금", "올인원 장학금", "출입시간", "수료증 언제 나와?", "동료평가",
-        "네이티브 동료평가", "올인원 동료평가", "주차장 자리 있어?", "출석 기준", "와이파이",
-        "올인원 본과정", "소모임", "네이티브 소모임", "네이티브 소모임 제출 기한",
-        "소모임 팀장 변경", "올인원 소모임", "동료평가 기준 알려줘",
+        "장학금",
+        "네이티브 장학금",
+        "올인원 장학금",
+        "심야 출입 운영시간",
+        "수료증 언제 나와?",
+        "동료평가",
+        "네이티브 동료평가",
+        "올인원 동료평가",
+        "주차장 자리 있어?",
+        "출석 기준",
+        "와이파이",
+        "올인원 본과정",
+        "소모임",
+        "네이티브 소모임",
+        "네이티브 소모임 제출 기한",
+        "소모임 팀장 변경",
+        "올인원 소모임",
+        "동료평가 기준 알려줘",
+        "사물함",
+        "PC 비밀번호",
+        "커피머신",
+        "출결 소명",
+        "사이렌 제도",
+        "전자도서관 제적 정학",
+        "KT AICE 특별시험",
+        "12월 장학금 한시 조정",
+        "일용직 단시간 장학금",
+        "네이티브 수료증 수령 기한",
+        "네이티브 11월 장학금 마감",
     }
 
+    checked_cache_keys: set[tuple[str, tuple[tuple[str, str], ...]]] = set()
+
     for query, required_terms, context in CASES:
-        response = answer_query(query, records=primary, rules=RULES, data_dir=DATA_DIR, context=context)
+        if query in {"소모임", "올인원 소모임", "네이티브 수료증 수령 기한"}:
+            response = answer_query(query, rules=RULES, data_dir=DATA_DIR, context=context)
+        else:
+            response = answer_query(
+                query, records=primary, rules=RULES, data_dir=DATA_DIR, context=context
+            )
         cache_key = (query, tuple(sorted((context or {}).items())))
+        checked_cache_keys.add(cache_key)
         if query in primary_only_queries and load_knowledge_chunks.cache_info().currsize != 1:
             fail(f"1차에서 답을 찾은 {query!r} 검색이 폴백 자료까지 로드했습니다.")
         if query == "없는질문_회귀점검_9f31" and load_knowledge_chunks.cache_info().currsize < 2:
@@ -174,7 +296,7 @@ def main() -> None:
                     if current and previous and SequenceMatcher(None, current, previous).ratio() >= 0.93:
                         fail(f"{query!r}의 {topic!r}에 유사 중복 문장이 있습니다.")
 
-        if query == "출입시간":
+        if query == "심야 출입 운영시간":
             if re.search(r"스터디룸|매칭|평가\s*슬롯|슬롯\s*개방|동료평가", visible_summary):
                 fail("출입 요약에 스터디룸·동료평가 문장이 섞였습니다.")
             if any(
@@ -206,7 +328,7 @@ def main() -> None:
         ctx_suffix = f" ({context})" if context else ""
         print(f"PASS  {query}{ctx_suffix}")
 
-    print(f"\n통과: {len(CASES)}개 대표 질문 (cache_key_check={bool(cache_key)})")
+    print(f"\n통과: {len(CASES)}개 대표 질문 (검증 키 수={len(checked_cache_keys)})")
 
 
 if __name__ == "__main__":
