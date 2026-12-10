@@ -90,13 +90,13 @@ def _extract_question(content: str, bot_user_id: int) -> str | None:
 
 def _environment_diagnostic() -> str:
     """Describe relevant environment variable names without exposing their values."""
+    token_candidates = ("DISCORD_BOT_TOKEN", "BOT_TOKEN", "DISCORD_TOKEN")
     relevant_keys = sorted(
         key
         for key in os.environ
         if key.startswith(("DISCORD_", "RAILWAY_"))
     )
-    if "DISCORD_BOT_TOKEN" not in relevant_keys:
-        relevant_keys.insert(0, "DISCORD_BOT_TOKEN")
+    relevant_keys = sorted(set(relevant_keys) | set(token_candidates))
     return ", ".join(
         f"{key}(length={len(os.environ.get(key, ''))},present={bool(os.environ.get(key, '').strip())})"
         for key in relevant_keys
@@ -104,15 +104,23 @@ def _environment_diagnostic() -> str:
 
 
 def run_bot() -> None:
-    raw_token = os.environ.get("DISCORD_BOT_TOKEN", "")
-    token = raw_token.strip()
-    if not token:
+    token_variable = next(
+        (
+            name
+            for name in ("DISCORD_BOT_TOKEN", "BOT_TOKEN", "DISCORD_TOKEN")
+            if os.environ.get(name, "").strip()
+        ),
+        None,
+    )
+    token = os.environ[token_variable].strip() if token_variable else ""
+    if token_variable is None:
         print(
             "DISCORD_BOT_TOKEN is empty; environment diagnostic (values omitted): "
             f"{_environment_diagnostic()}",
             flush=True,
         )
         raise RuntimeError("DISCORD_BOT_TOKEN 환경변수가 설정되지 않았습니다.")
+    print(f"Discord token loaded from environment variable: {token_variable}", flush=True)
 
     try:
         import discord
