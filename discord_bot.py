@@ -9,6 +9,7 @@ from __future__ import annotations
 import inspect
 import os
 import re
+from pathlib import Path
 
 from core.rules import enforce_summary_limits, load_current_rules, split_text_at_sentence_boundaries
 from core.search import answer_query
@@ -21,6 +22,9 @@ from discord_forms import (
 
 
 DISCORD_MESSAGE_LIMIT = 2000
+TOKEN_ENV_VARS = ("DISCORD_BOT_TOKEN", "BOT_TOKEN", "DISCORD_TOKEN")
+TOKEN_FILE_ENV_VAR = "DISCORD_BOT_TOKEN_FILE"
+TOKEN_FILE_BASENAME = "discord_bot_token"
 
 
 def split_discord_message(text: str, limit: int = DISCORD_MESSAGE_LIMIT) -> list[str]:
@@ -88,18 +92,68 @@ def _extract_question(content: str, bot_user_id: int) -> str | None:
     return None
 
 
-def _environment_diagnostic() -> str:
-    """Describe relevant environment variable names without exposing their values."""
-    token_candidates = ("DISCORD_BOT_TOKEN", "BOT_TOKEN", "DISCORD_TOKEN")
+def _token_file_path() -> tuple[Path | None, str]:
+    configured_path = os.environ.get(TOKEN_FILE_ENV_VAR, "").strip()
+    if configured_path:
+        return Path(configured_path).expanduser(), TOKEN_FILE_ENV_VAR
+
+    volume_mount = os.environ.get("RAILWAY_VOLUME_MOUNT_PATH", "").strip()
+    if volume_mount:
+        return Path(volume_mount) / TOKEN_FILE_BASENAME, "RAILWAY_VOLUME_MOUNT_PATH"
+    return None, ""
+
+
+def _read_token_file() -> tuple[str, str, str]:
+    """Read one token line from an explicit path or the Railway volume convention."""
+    path, source = _token_file_path()
+    if path is None:
+        return "", "not_configured", ""
+    try:
+        content = path.read_text(encoding="utf-8-sig")
+    except FileNotFoundError:
+        return "", "missing", source
+    except (OSError, UnicodeError) as exc:
+        return "", f"unreadable:{type(exc).__name__}", source
+
+    token_lines = [line.strip() for line in content.splitlines() if line.strip()]
+    if not token_lines:
+        return "", "empty", source
+    if len(token_lines) != 1:
+        return "", "invalid_line_count", source
+    return token_lines[0], "ready", source
+
+
+def _token_file_presence_status() -> str:
+    """Report only whether the explicitly configured token file is available."""
+    path, _ = _token_file_path()
+    if path is None:
+        return "not_configured"
+    try:
+        if path.is_file():
+            return "exists"
+        if path.exists():
+            return "not_a_file"
+        return "missing"
+    except OSError as exc:
+        return f"check_error:{type(exc).__name__}"
+
+
+def _environment_diagnostic(token_file_status: str) -> str:
+    """Describe relevant env keys and file status without exposing values or paths."""
     relevant_keys = sorted(
         key
         for key in os.environ
-        if key.startswith(("DISCORD_", "RAILWAY_"))
+        if key.startswith(("DISCORD_", "RAILWAY_")) or key == "BOT_TOKEN"
     )
-    relevant_keys = sorted(set(relevant_keys) | set(token_candidates))
-    return ", ".join(
+    relevant_keys = sorted(set(relevant_keys) | set(TOKEN_ENV_VARS) | {TOKEN_FILE_ENV_VAR})
+    candidate_status = ", ".join(
         f"{key}(length={len(os.environ.get(key, ''))},present={bool(os.environ.get(key, '').strip())})"
-        for key in relevant_keys
+        for key in (*TOKEN_ENV_VARS, TOKEN_FILE_ENV_VAR)
+    )
+    return (
+        f"env_keys=[{', '.join(relevant_keys)}]; "
+        f"token_candidates=[{candidate_status}]; "
+        f"token_file={token_file_status}; dotenv_auto_load=disabled"
     )
 
 
@@ -107,20 +161,35 @@ def run_bot() -> None:
     token_variable = next(
         (
             name
-            for name in ("DISCORD_BOT_TOKEN", "BOT_TOKEN", "DISCORD_TOKEN")
+            for name in TOKEN_ENV_VARS
             if os.environ.get(name, "").strip()
         ),
         None,
     )
     token = os.environ[token_variable].strip() if token_variable else ""
-    if token_variable is None:
+    token_file_status = _token_file_presence_status()
+    token_source = token_variable
+    if not token:
+        token, token_file_status, token_file_source = _read_token_file()
+        if token:
+            token_source = (
+                TOKEN_FILE_ENV_VAR
+                if token_file_source == TOKEN_FILE_ENV_VAR
+                else f"{token_file_source}/{TOKEN_FILE_BASENAME}"
+            )
+
+    diagnostic = _environment_diagnostic(token_file_status)
+    if not token:
         print(
-            "DISCORD_BOT_TOKEN is empty; environment diagnostic (values omitted): "
-            f"{_environment_diagnostic()}",
+            "Discord token unavailable; values and file path omitted: "
+            f"{diagnostic}",
             flush=True,
         )
-        raise RuntimeError("DISCORD_BOT_TOKEN 환경변수가 설정되지 않았습니다.")
-    print(f"Discord token loaded from environment variable: {token_variable}", flush=True)
+        raise RuntimeError(
+            "Discord token is unavailable; set a token environment variable or "
+            "provide a one-line token file via DISCORD_BOT_TOKEN_FILE."
+        )
+    print(f"Discord token source: {token_source}; {diagnostic}", flush=True)
 
     try:
         import discord
