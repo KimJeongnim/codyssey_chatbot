@@ -88,9 +88,30 @@ def _extract_question(content: str, bot_user_id: int) -> str | None:
     return None
 
 
+def _environment_diagnostic() -> str:
+    """Describe relevant environment variable names without exposing their values."""
+    relevant_keys = sorted(
+        key
+        for key in os.environ
+        if key.startswith(("DISCORD_", "RAILWAY_"))
+    )
+    if "DISCORD_BOT_TOKEN" not in relevant_keys:
+        relevant_keys.insert(0, "DISCORD_BOT_TOKEN")
+    return ", ".join(
+        f"{key}(length={len(os.environ.get(key, ''))},present={bool(os.environ.get(key, '').strip())})"
+        for key in relevant_keys
+    )
+
+
 def run_bot() -> None:
-    token = os.environ.get("DISCORD_BOT_TOKEN", "").strip()
+    raw_token = os.environ.get("DISCORD_BOT_TOKEN", "")
+    token = raw_token.strip()
     if not token:
+        print(
+            "DISCORD_BOT_TOKEN is empty; environment diagnostic (values omitted): "
+            f"{_environment_diagnostic()}",
+            flush=True,
+        )
         raise RuntimeError("DISCORD_BOT_TOKEN 환경변수가 설정되지 않았습니다.")
 
     try:
