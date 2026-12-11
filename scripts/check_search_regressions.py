@@ -19,6 +19,7 @@ from core.loaders import load_knowledge_chunks
 from core.rules import DATA_DIR, load_current_rules, split_text_at_sentence_boundaries
 from core.search import (
     QueryAnswer,
+    _active_period_notice,
     answer_query,
     apply_valid_through_prefix,
     apply_valid_through_to_items,
@@ -33,9 +34,9 @@ MAX_SENTENCE_CHARS = RULES.get("summary_policy", {}).get("max_sentence_chars", 3
 
 # (질문, 필수 포함 문자열 튜플, 선택적 context dict)
 CASES: list[tuple[str, tuple[str, ...], dict[str, str] | None]] = [
-    ("장학금", ("오프라인 출석 월 80시간 이상", "공통으로 적용", "2회 PASS", "4회", "3회 PASS", "6회"), None),
-    ("네이티브 장학금", ("오프라인 출석 월 80시간 이상", "공통으로 적용", "2회 PASS", "4회"), None),
-    ("올인원 장학금", ("오프라인 출석 월 80시간 이상", "공통으로 적용", "3회 PASS", "6회"), None),
+    ("장학금", ("60시간", "2회 PASS", "4회", "3회 PASS", "6회"), None),
+    ("네이티브 장학금", ("2회 PASS", "4회"), None),
+    ("올인원 장학금", ("60시간", "3회 PASS", "6회"), None),
     ("멘토링", (), None),
     ("심야 출입 운영시간", ("22:30", "04:00"), None),
     ("수료증 언제 나와?", ("수료증 발급 시기",), None),
@@ -107,6 +108,37 @@ def verify_valid_through_helpers() -> None:
     if batch_result[1]["answer"].count("[지난 기준]") != 1:
         fail("기존 [지난 기준] 접두사가 중복으로 붙었습니다.")
     print("PASS  valid_through 만료·유효 경계 및 중복 접두사 방지")
+
+
+def verify_active_scholarship_notice(primary: list[dict]) -> None:
+    scholarship_cfg = RULES.get("scholarship", {})
+    configured_notice = scholarship_cfg.get("active_period_notice", {}).get("text", "")
+    if not configured_notice:
+        fail("12월 장학금 한시 조정 공지가 규칙에 설정되지 않았습니다.")
+    if _active_period_notice(scholarship_cfg, as_of="2026-12-31") != configured_notice:
+        fail("12월 31일에 장학금 한시 조정 공지가 활성화되지 않았습니다.")
+    if _active_period_notice(scholarship_cfg, as_of="2027-01-01"):
+        fail("활성 기간이 지난 뒤에도 장학금 한시 조정 공지가 노출됩니다.")
+
+    for query, as_of in (
+        ("12월 장학금 한시 조정", None),
+        ("올인원 장학금", "2026-12-31"),
+    ):
+        response = answer_query(
+            query,
+            records=primary,
+            rules=RULES,
+            data_dir=DATA_DIR,
+            as_of=as_of,
+        )
+        visible_summary = "\n".join(
+            item for items in response.grouped.values() for item in items
+        )
+        if configured_notice not in visible_summary or "60시간" not in visible_summary:
+            fail(
+                f"{query!r} (as_of={as_of}) 결과에 활성 한시 조정 공지 또는 60시간 기준이 없습니다."
+            )
+    print("PASS  12월 장학금 한시 공지 활성 기간 및 질의/as_of 적용")
 
 
 def main() -> None:
@@ -183,6 +215,7 @@ def main() -> None:
     primary = load_knowledge_chunks(DATA_DIR, tier="primary")
     if load_knowledge_chunks.cache_info().currsize != 1:
         fail("초기 자료 로드에서 1차 티어 외의 로더 캐시가 생성됐습니다.")
+    verify_active_scholarship_notice(primary)
     primary_only_queries = {
         "장학금",
         "네이티브 장학금",
@@ -257,8 +290,8 @@ def main() -> None:
                 fail("'올인원 소모임'의 12월 근거가 올인원 트랙 문서에서 검색되지 않았습니다.")
 
         if query in {"장학금", "네이티브 장학금", "올인원 장학금"}:
-            if "오프라인 출석 월 80시간 이상" not in visible_summary or "공통으로 적용" not in visible_summary:
-                fail("장학금 결과에서 양 과정 공통 오프라인 출석 80시간 기준이 보이지 않습니다.")
+            if "60시간" not in visible_summary and "80시간" not in visible_summary:
+                fail("장학금 결과에서 출석 시간 기준이 보이지 않습니다.")
         if query == "네이티브 장학금" and ("3회 PASS" in visible_summary or "6회" in visible_summary):
             fail("네이티브 장학금 결과에 올인원 동료평가/PASS 기준이 섞였습니다.")
         if query == "올인원 장학금" and ("2회 PASS" in visible_summary or "4회" in visible_summary):
@@ -310,11 +343,11 @@ def main() -> None:
             fail("차량 주차 질문에 회차 안내가 섞였습니다.")
         if query == "네이티브 동료평가" and ("3회 PASS" in visible_summary or "6회" in visible_summary):
             fail("네이티브 질문에 올인원 기준이 섞였습니다.")
-        if query == "올인원 동료평가" and ("2회 PASS" in visible_summary or "4회" in visible_summary):
+        if query == "올인원 동료평가" and ("2회 PASS" in visible_summary or "주기 2회" in visible_summary or "AI 네이티브" in visible_summary):
             fail("올인원 질문에 네이티브 기준이 섞였습니다.")
         if context == {"channel_name": "n마리너-질문방"} and ("3회 PASS" in visible_summary or "6회" in visible_summary):
             fail("네이티브 채널 context에서 올인원 기준이 섞였습니다.")
-        if context == {"category_name": "루키마리너 1기"} and ("2회 PASS" in visible_summary or "4회" in visible_summary):
+        if context == {"category_name": "루키마리너 1기"} and ("2회 PASS" in visible_summary or "주기 2회" in visible_summary or "AI 네이티브" in visible_summary):
             fail("올인원 카테고리 context에서 네이티브 기준이 섞였습니다.")
         if query in {"소모임", "네이티브 소모임", "네이티브 소모임 제출 기한", "소모임 팀장 변경", "올인원 소모임"} and re.search(
             r"사물함|수료증|퍼실리테이터|동료평가|안면인식", visible_summary

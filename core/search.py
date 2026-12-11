@@ -36,6 +36,25 @@ def _normalize_ref_date(as_of: Optional[Union[date, datetime, str]] = None) -> s
     return date.today().isoformat()
 
 
+def _active_period_notice(
+    scholarship_cfg: dict[str, Any],
+    as_of: Optional[Union[date, datetime, str]] = None,
+) -> str:
+    """Return the scholarship notice when its configured date range is active."""
+    notice = scholarship_cfg.get("active_period_notice")
+    if not isinstance(notice, dict):
+        return ""
+    starts_on = _normalize_valid_through(notice.get("starts_on"))
+    ends_on = _normalize_valid_through(notice.get("ends_on"))
+    text = notice.get("text")
+    if not starts_on or not ends_on or not isinstance(text, str) or not text.strip():
+        return ""
+    ref_date = _normalize_ref_date(as_of)
+    if starts_on <= ref_date <= ends_on:
+        return text.strip()
+    return ""
+
+
 def _normalize_valid_through(valid_through: Any) -> Optional[str]:
     """valid_through 필드를 YYYY-MM-DD 문자열로 정규화합니다."""
     if not valid_through:
@@ -1031,6 +1050,7 @@ def group_key_sentences(
     search_terms: list[str],
     rules: dict[str, Any],
     context: dict[str, str] | None = None,
+    as_of: Optional[Union[date, datetime, str]] = None,
 ) -> dict[str, list[str]]:
     grouped: dict[str, list[tuple[int, str]]] = {}
     seen_normalized: dict[str, set[str]] = {}
@@ -1156,6 +1176,11 @@ def group_key_sentences(
             r"일용직|단시간|고용보험|근로자격",
         ],
     )
+    is_december_scholarship_adjustment_q = (
+        is_scholarship_q
+        and _matches_any(query.lower(), [r"12월"])
+        and _matches_any(query.lower(), [r"한시\s*조정"])
+    )
     if is_scholarship_q and not is_peer_review_q and not is_specific_scholarship_q:
         if scholarship_cfg.get("common_attendance_notice"):
             add_entry(
@@ -1175,6 +1200,16 @@ def group_key_sentences(
                 9999,
                 str(peer_review_cfg["allinone_notice"]).strip(),
             )
+
+    active_scholarship_notice = (
+        _active_period_notice(scholarship_cfg, as_of=as_of)
+        if is_scholarship_q
+        and not is_peer_review_q
+        and (requested_peer_course == "allinone" or is_december_scholarship_adjustment_q)
+        else ""
+    )
+    if active_scholarship_notice:
+        add_entry("장학금 · 12월 한시 조정", 10001, active_scholarship_notice)
 
     if is_peer_review_q:
         if requested_peer_course in (None, "native") and peer_review_cfg.get("native_notice"):
@@ -1279,7 +1314,9 @@ def group_key_sentences(
             for piece in unpack_table_like_lines(cleaned_line):
                 piece = re.sub(r"\*\*|##|~~", "", piece).strip()
                 if rec.get("valid_through"):
-                    preview = apply_valid_through_prefix({**rec, "answer": piece})
+                    preview = apply_valid_through_prefix(
+                        {**rec, "answer": piece}, as_of=as_of
+                    )
                     piece = str(preview.get("answer") or piece)
                 is_somoim_admission_line = (
                     "소모임" in q
@@ -1291,11 +1328,19 @@ def group_key_sentences(
                     _matches_any(query.lower(), [r"일용직|단시간|고용보험|근로자격"])
                     and _matches_any(piece, [r"일용근로|단시간근로|소정근로시간|근로일수"])
                 )
-                if not is_clean_summary_line(
-                    piece, query=query, source_name=source_name, rules=rules
-                ) and not is_somoim_admission_line and not is_scholarship_eligibility_line:
+                if (
+                    not is_clean_summary_line(
+                        piece, query=query, source_name=source_name, rules=rules
+                    )
+                    and not is_somoim_admission_line
+                    and not is_scholarship_eligibility_line
+                ):
                     continue
-                if not _topic_axis_is_relevant(query, piece) and not is_somoim_admission_line and not is_scholarship_eligibility_line:
+                if (
+                    not _topic_axis_is_relevant(query, piece)
+                    and not is_somoim_admission_line
+                    and not is_scholarship_eligibility_line
+                ):
                     continue
 
                 piece_lower = piece.lower()
@@ -1435,6 +1480,7 @@ def answer_query(
     top_k: int = 8,
     allow_fallback: bool = True,
     context: dict[str, str] | None = None,
+    as_of: Optional[Union[date, datetime, str]] = None,
 ) -> QueryAnswer:
     active_rules = rules if rules is not None else load_current_rules(RULES_FILE)
     if records is not None:
@@ -1479,6 +1525,7 @@ def answer_query(
         search_terms=search_terms,
         rules=active_rules,
         context=context,
+        as_of=as_of,
     )
 
     if not grouped and records is None and allow_fallback and data_dir.exists():
@@ -1498,6 +1545,7 @@ def answer_query(
                 search_terms=search_terms,
                 rules=active_rules,
                 context=context,
+                as_of=as_of,
             )
             if fallback_grouped:
                 results = fallback_results
