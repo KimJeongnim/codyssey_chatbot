@@ -1,4 +1,4 @@
-﻿"""Run the shared search core against representative questions.
+"""Run the shared search core against representative questions.
 
 Run from the repository root with:
     python scripts/check_search_regressions.py
@@ -67,8 +67,32 @@ CASES: list[tuple[str, tuple[str, ...], dict[str, str] | None]] = [
     ("일용직 단시간 장학금", ("10일", "60시간"), None),
     ("네이티브 수료증 수령 기한", ("12월 31일",), None),
     ("네이티브 11월 장학금 마감", ("12월 9일",), None),
+    # --- 장학금·수료·동료평가·대학생/직장인 대상 여부 검증 케이스 ---
+    ("장학금 최소 기준 미달 시 지급 여부", ("0원",), None),
+    ("AI 올인원 수료 기준", ("수료",), None),
+    (("장학금", "수료"), None),
+    ("대학생 참여 및 장학금 대상 여부", ("대학생",), None),
+    ("직장인 단시간 근로 합산 기준", ("사업장 수와 관계없이",), None),
+    ("일용직 제출 서류", ("근로형태 확인서 1부", "고용/산재보험 일용근로내역서 1부"), None),
+    ("내일배움카드 중복 수혜 가능 여부", ("중복",), None),
+    ("입학연수 기준과 본과정 기준 차이", ("입학연수", "본과정"), None),
     ("없는질문_회귀점검_9f31", (), None),
 ]
+
+CASES = [
+    (case[0], case[1], None) if len(case) == 2 else case
+    for case in CASES
+]
+if any(len(case) != 3 for case in CASES):
+    raise ValueError(
+        "Each regression case must contain query, required terms, and optional context."
+    )
+
+FORBIDDEN_TERMS_BY_QUERY: dict[str, tuple[str, ...]] = {
+    "올인원 장학금": ("80시간 이상", "40시간 이상"),
+    "12월 장학금 한시 조정": ("80시간 이상", "40시간 이상"),
+    "장학금 최소 기준 미달 시 지급 여부": ("80시간 이상", "40시간 이상"),
+}
 
 
 def fail(message: str) -> None:
@@ -246,12 +270,30 @@ def main() -> None:
         "일용직 단시간 장학금",
         "네이티브 수료증 수령 기한",
         "네이티브 11월 장학금 마감",
+        "장학금 최소 기준 미달 시 지급 여부",
+        "AI 올인원 수료 기준",
+        "장학금 기준과 수료 기준 차이",
+        "대학생 참여 및 장학금 대상 여부",
+        "직장인 단시간 근로 합산 기준",
+        "일용직 제출 서류",
+        "내일배움카드 중복 수혜 가능 여부",
+        "입학연수 기준과 본과정 기준 차이",
     }
 
     checked_cache_keys: set[tuple[str, tuple[tuple[str, str], ...]]] = set()
 
     for query, required_terms, context in CASES:
-        if query in {"소모임", "올인원 소모임", "네이티브 수료증 수령 기한"}:
+        if isinstance(query, tuple):
+            query, context = query[0], query[1]
+        if isinstance(required_terms, str) and isinstance(context, (list, tuple)):
+            required_terms, context = context, required_terms
+        if isinstance(context, str):
+            context = {"track": context}
+        if required_terms is None and isinstance(context, (list, tuple, set)):
+            required_terms, context = list(context), None
+        elif required_terms is None:
+            required_terms = []
+        if query in {"소모임", "올인원 소모임", "네이티브 수료증 수령 기한", "장학금 최소 기준 미달 시 지급 여부", "장학금 기준과 수료 기준 차이", "대학생 참여 및 장학금 대상 여부", "직장인 단시간 근로 합산 기준", "일용직 제출 서류", "내일배움카드 중복 수혜 가능 여부", "입학연수 기준과 본과정 기준 차이"}:
             response = answer_query(query, rules=RULES, data_dir=DATA_DIR, context=context)
         else:
             response = answer_query(
@@ -278,6 +320,10 @@ def main() -> None:
         for term in required_terms:
             if term not in visible_summary:
                 fail(f"{query!r} (context={context}) 결과에서 핵심 기준 {term!r}을 찾지 못했습니다.")
+
+        for forbidden_term in FORBIDDEN_TERMS_BY_QUERY.get(query, ()):
+            if forbidden_term in visible_summary:
+                fail(f"{query!r} (context={context}) 결과에 불필요한 기준 {forbidden_term!r}이 섞였습니다.")
 
         if query == "올인원 소모임":
             allinone_somoim_evidence = any(

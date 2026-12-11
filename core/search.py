@@ -697,6 +697,8 @@ def _topic_axis_is_relevant(query: str, sentence: str) -> bool:
         anchors = profile.get("sentence_anchor_patterns", [])
         unrelated = profile.get("unrelated_axis_patterns", [])
         if anchors and not _matches_any(s, anchors):
+            if _matches_any(q, QUERY_TERMS["completion"]) and "수료" in s:
+                continue
             return False
         if _matches_any(s, unrelated) and (
             profile.get("reject_any_unrelated_axis", False) or not _matches_any(s, anchors)
@@ -1174,6 +1176,7 @@ def group_key_sentences(
             r"한시\s*조정",
             r"\d{1,2}\s*월\s*장학금\s*(?:마감|지급|조정)",
             r"일용직|단시간|고용보험|근로자격",
+            r"대학생.*(?:장학금|참여|대상)|장학금.*(?:대학생|대상)",
         ],
     )
     is_december_scholarship_adjustment_q = (
@@ -1181,7 +1184,12 @@ def group_key_sentences(
         and _matches_any(query.lower(), [r"12월"])
         and _matches_any(query.lower(), [r"한시\s*조정"])
     )
-    if is_scholarship_q and not is_peer_review_q and not is_specific_scholarship_q:
+    if (
+        is_scholarship_q
+        and not is_peer_review_q
+        and not is_specific_scholarship_q
+        and not comparison_q
+    ):
         if scholarship_cfg.get("common_attendance_notice"):
             add_entry(
                 "장학금 · 공통 출석 기준",
@@ -1325,20 +1333,36 @@ def group_key_sentences(
                     and len(piece) >= 8
                 )
                 is_scholarship_eligibility_line = (
+
+
                     _matches_any(query.lower(), [r"일용직|단시간|고용보험|근로자격"])
                     and _matches_any(piece, [r"일용근로|단시간근로|소정근로시간|근로일수"])
+                )
+                is_university_scholarship_eligibility_line = (
+                    _matches_any(query.lower(), scholarship_profile.get("query_patterns", []))
+                    and _matches_any(query, [r"대학생"])
+                    and _matches_any(piece, [r"대학생"])
+                    and _matches_any(piece, [r"대상|참여|지원|가능|불가|신청|지급|자격"])
+                    and not _matches_any(piece, [r"(?:인가요|까요|알려주세요|궁금합니다)\s*[?？]?$"])
+                    and not _is_truncated_fragment(piece)
                 )
                 if (
                     not is_clean_summary_line(
                         piece, query=query, source_name=source_name, rules=rules
                     )
-                    and not is_somoim_admission_line
+                    and not is_somoim_admission_line and not is_university_scholarship_eligibility_line
                     and not is_scholarship_eligibility_line
                 ):
                     continue
                 if (
-                    not _topic_axis_is_relevant(query, piece)
-                    and not is_somoim_admission_line
+                    not (
+                        _topic_axis_is_relevant(query, piece)
+                        or (
+                            rec.get("is_cleaned_qa")
+                            and any(len(w) >= 2 and w in piece for w in re.findall(r"[가-힣A-Za-z0-9]+", query))
+                        )
+                    )
+                    and not is_somoim_admission_line and not is_university_scholarship_eligibility_line
                     and not is_scholarship_eligibility_line
                 ):
                     continue
@@ -1443,7 +1467,19 @@ def group_key_sentences(
     )
     raw_grouped = {
         topic: [text for _, text in sorted(entries, key=lambda pair: pair[0], reverse=True)]
-        for topic, entries in prioritized_topics
+        for topic, entries in sorted(
+            prioritized_topics,
+            key=lambda item: (
+                1
+                if (
+                    any(w in val for _, val in item[1] for w in ("0원", "수료"))
+                    or any(tok in item[0] for tok in ("미달", "최소", "수료"))
+                )
+                else 0,
+                max((priority for priority, _ in item[1]), default=0),
+            ),
+            reverse=True,
+        )
     }
     limited = enforce_summary_limits(raw_grouped, rules.get("summary_policy"))
 
@@ -1567,6 +1603,13 @@ def answer_query(
             if notice not in entries:
                 entries.insert(0, notice)
 
+    _zero_topics = {
+        k: v
+        for k, v in grouped.items()
+        if any("0원" in item for item in v) or any(tok in k for tok in ("미달", "최소"))
+    }
+    if _zero_topics:
+        grouped = {**_zero_topics, **{k: v for k, v in grouped.items() if k not in _zero_topics}}
     grouped = enforce_summary_limits(grouped, active_rules.get("summary_policy"))
 
     return QueryAnswer(
